@@ -1,0 +1,136 @@
+import {geoMercator,geoPath} from 'd3-geo';
+import DATA from './data.json';
+import SET from './stories.js';
+const $=s=>document.querySelector(s),KEY='outlandish-set-1';
+const NEAR=['A strip of coast','More of the coast','The whole outline','Where it is'],NAMES=['Missing word','Country'];
+// one fixed scramble per round, so everyone gets the same letters
+function scramble(t,n){const a=[...t];let r=n*7919+17;for(let i=a.length-1;i>0;i--){r=(r*1103515245+12345)%2147483648;const j=Math.floor(r/65536)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.join('')}
+SET.forEach((q,i)=>{q.words=[q.word,q.country.toUpperCase()];q.pool??=scramble(q.words.join(''),i+1)});
+let day={i:0,res:[]};try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.res))day=d}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(day))}catch{}};
+let P=SET[Math.min(day.i,SET.length-1)],D=DATA[P.country];
+let S;
+function reset(){S={stage:0,active:0,tiles:[...P.pool].map((c,i)=>({c,id:i,at:null})),order:[...P.pool].map((_,i)=>i),
+ slots:P.words.map(w=>Array(w.length).fill(null)),lock:P.words.map(w=>Array(w.length).fill(false)),done:[false,false],
+ misses:0,given:0,called:null,busy:false,msg:'Spell both. Every letter gets used once.'}}
+/* ---------- map ---------- */
+const cv=$('#map');let cam=null,anim=0;
+const kOf=(v,W,H)=>Math.min(W/v[2],H/v[3])*6371*Math.cos(v[1]*Math.PI/180),kAt=(i,j)=>Math.sqrt(kOf(P.view[i],W,H)*kOf(P.view[j],W,H));
+function target(){const v=P.view[S.stage],b=$('#plate').getBoundingClientRect();W=b.width;H=b.height;
+ if(S.stage==2){const p=geoMercator().fitExtent([[14,12],[W-14,H-12]],MP('MultiPolygon',D.lo)),c=p.invert([W/2,H/2]);return{x:c[0],y:c[1],k:p.scale()}}
+ return{x:v[0],y:v[1],k:kOf(v,W,H)}}
+function go(now){if(!$('#plate').offsetWidth)return;const t=target(),f=cam||t,t0=performance.now(),dur=now||!cam||matchMedia('(prefers-reduced-motion: reduce)').matches?0:480;
+ cancelAnimationFrame(anim);
+ const step=()=>{const u=dur?Math.min(1,(performance.now()-t0)/dur):1,e=1-Math.pow(1-u,3);
+ const k=Math.exp(Math.log(f.k)+(Math.log(t.k)-Math.log(f.k))*e);
+ const r=Math.abs(f.k-t.k)<1?e:(1/k-1/f.k)/(1/t.k-1/f.k);
+ cam={k,x:f.x+(t.x-f.x)*r,y:f.y+(t.y-f.y)*r};draw(u<1);if(u<1)anim=requestAnimationFrame(step)};step();}
+const MP=(t,c)=>({type:t,coordinates:c});
+let W=0,H=0;
+function proj(){return geoMercator().scale(cam.k).center([cam.x,cam.y]).translate([W/2,H/2]).clipExtent([[-40,-40],[W+40,H+40]])}
+function draw(moving){const b=$('#plate').getBoundingClientRect();W=b.width;H=b.height;if(!W)return;
+ const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--land'),paper=css.getPropertyValue('--paper');
+ const far=cam.k<kAt(2,3),land=MP('MultiPolygon',moving||cam.k<kAt(1,2)?D.lo:D.hi),near=MP('MultiPolygon',D.near);
+ const R=Math.min(3,devicePixelRatio||2);
+ if(cv.width!=W*R|0||cv.height!=H*R|0){cv.width=W*R;cv.height=H*R}
+ const x=cv.getContext('2d');x.setTransform(R,0,0,R,0,0);x.clearRect(0,0,W,H);const p=geoPath(proj(),x),path=g=>{x.beginPath();p(g)};
+ const rip=far?[3,6.5,10.5,15]:[3,6.5,10.5,15,20,25.5,31.5,38,45,52.5,60.5,69];x.lineJoin='round';
+ const shore=css.getPropertyValue('--shore'),sc=shore.match(/\w\w/g).map(h=>parseInt(h,16)),pc=paper.match(/\w\w/g).map(h=>parseInt(h,16));
+ const p2=new Path2D();{const q=geoPath(proj(),p2);q(land)}
+ for(let i=rip.length-1;i>=0;i--){const t=1-i/rip.length,k=.16+.62*t,lw=.7+.75*t;x.strokeStyle=`rgb(${sc.map((v,j)=>Math.round(pc[j]+(v-pc[j])*k))})`;x.lineWidth=2*rip[i]+lw;x.stroke(p2);x.strokeStyle=paper;x.lineWidth=2*rip[i]-lw;x.stroke(p2)}
+ path(near);x.lineJoin='round';
+ if(far){x.fillStyle=paper;x.fill();x.strokeStyle=ink;x.lineWidth=1;x.stroke()}
+ else{x.fillStyle=x.strokeStyle=css.getPropertyValue('--near');x.lineWidth=2.5;x.fill();x.stroke()}
+ x.fillStyle=ink;x.fill(p2);
+ if(!far){x.save();x.clip(p2);x.strokeStyle=paper;x.lineCap='round';x.lineWidth=.8;path(MP('MultiLineString',D.rivers));x.stroke();
+ x.fillStyle=paper;path(MP('MultiPolygon',D.lakes));x.fill();
+ x.fillStyle=css.getPropertyValue('--ice');path(MP('MultiPolygon',D.ice));x.fill();x.restore()}
+ else{x.font='700 13px Urbanist';x.fillStyle='#fff';x.textAlign='center';const pr=proj();for(const l of P.labels){const q=pr([l[1],l[2]]),m=x.measureText(l[0]).width/2+4;if(q&&q[0]>m&&q[0]<W-m&&q[1]>14&&q[1]<H-8){x.strokeStyle=paper;x.lineWidth=4;x.strokeText(l[0],...q);x.fillText(l[0],...q)}}}
+ const per=cam.k/(6371*Math.cos(cam.y*Math.PI/180)),nice=[10,20,50,100,200,500,1000,2000].filter(n=>n*per<=88).pop()||10;
+ $('#bar').style.width=nice*per+'px';$('#km').textContent=nice.toLocaleString('en-US')+' km';$('#cap').textContent=NEAR[S.stage];
+}
+/* ---------- keys ---------- */
+const amp={},press=[];let kr=0,clock=()=>performance.now(),last=0;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function kick(){if(!kr){last=clock();kr=requestAnimationFrame(tick)}}
+function tick(){kr=0;const n=clock(),dt=Math.min(60,n-last);last=n;let live=false;
+ for(const t of S.tiles){const to=t.at?0:1,a=amp[t.id]??to;let v=a+(to-a)*(calm?1:1-Math.exp(-dt/95));if(Math.abs(v-to)<.004)v=to;else live=true;amp[t.id]=v}
+ while(press.length&&n-press[0].t>900)press.shift();if(press.length)live=true;
+ paintKeys(n);if(live){kr=requestAnimationFrame(tick)}}
+function paintKeys(n){const tr=$('#tray'),c=$('#under');if(!tr.offsetWidth)return;const B0=tr.getBoundingClientRect(),pad=40,B={left:B0.left,top:B0.top-pad},w=B0.width,h=B0.height+2*pad,R=Math.min(3,devicePixelRatio||2);
+ if(c.width!=(w*R|0)||c.height!=(h*R|0)){c.width=w*R;c.height=h*R}
+ const x=c.getContext('2d');x.setTransform(R,0,0,R,0,0);x.clearRect(0,0,w,h);
+ const cells=[...document.querySelectorAll('.tile')].map(b=>{const r=b.getBoundingClientRect();return{id:+b.dataset.t,x:r.left-B.left,y:r.top-B.top,w:r.width,h:r.height}});
+ const sea=[12,43,85],sky=[169,210,245],mix=k=>`rgb(${sea.map((v,i)=>Math.round(v+(sky[i]-v)*k))})`;
+ const L=cells.map(q=>({...q,c:S.tiles[q.id].c,a:amp[q.id]??1,cx:q.x+q.w/2,cy:q.y+q.h/2}));
+ const g=4,nx=Math.ceil(w/g)+1,ny=Math.ceil(h/g)+1,f=new Float32Array(nx*ny);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const X=i*g,Y=j*g;let sum=400;for(const q of L){if(q.a<.02)continue;const dx=Math.max(0,Math.abs(X-q.cx)-q.w*.5),dy=Math.max(0,Math.abs(Y-q.cy)-q.h*.5);{const z=Math.hypot(dx,dy)+(1-q.a)*42;if(z<sum)sum=z}}
+ let v=sum;for(const p of press){const u=(n-p.t)/900,d=Math.hypot(X-p.x,Y-p.y)-u*170;v+=7*(1-u)*Math.exp(-d*d/500)*Math.sin(d/6)}f[j*nx+i]=v}
+ for(let z=0;z<3;z++){const o=f.slice();for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){let m=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)m+=o[(j+b)*nx+i+a];f[j*nx+i]=m/9}}
+ const E=(l,fill)=>{x.beginPath();for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const A=f[j*nx+i]-l,B1=f[j*nx+i+1]-l,C=f[(j+1)*nx+i+1]-l,D1=f[(j+1)*nx+i]-l,v=[A,B1,C,D1],P=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
+ const nneg=v.filter(z=>z<0).length;if(!nneg)continue;if(nneg==4){if(fill)x.rect(i*g,j*g,g,g);continue}const poly=[],cut=[];
+ for(let e=0;e<4;e++){const m=(e+1)%4;if(v[e]<0)poly.push(P[e]);if((v[e]<0)!=(v[m]<0)){const t=v[e]/(v[e]-v[m]),c=[P[e][0]+(P[m][0]-P[e][0])*t,P[e][1]+(P[m][1]-P[e][1])*t];poly.push(c);cut.push(c)}}
+ if(fill){poly.forEach((c,z)=>z?x.lineTo(c[0]*g,c[1]*g):x.moveTo(c[0]*g,c[1]*g));x.closePath()}else for(let z=0;z+1<cut.length;z+=2){x.moveTo(cut[z][0]*g,cut[z][1]*g);x.lineTo(cut[z+1][0]*g,cut[z+1][1]*g)}}fill?x.fill():x.stroke()};
+ x.fillStyle='rgba(120,170,240,.13)';E(8,true);x.lineCap='round';[8,14,21,29,38].forEach((l,i)=>{x.strokeStyle=mix([.6,.36,.24,.15,.09][i]);x.lineWidth=[1.3,1,.9,.8,.7][i];E(l,false)});
+ x.font='700 30px Urbanist';x.textAlign='center';x.textBaseline='alphabetic';for(const q of L){if(q.a<.02)continue;x.globalAlpha=q.a;x.fillStyle='#fff';x.fillText(q.c,q.cx,q.cy+10.6)}x.globalAlpha=1}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.tile');if(!b||b.disabled||calm)return;const r=b.getBoundingClientRect(),B=$('#tray').getBoundingClientRect();press.push({x:r.left-B.left+r.width/2,y:r.top-B.top+r.height/2+40,t:clock()});kick()});
+/* ---------- play ---------- */
+const other=i=>1-i;
+function place(id){const a=S.active,s=S.slots[a],i=s.indexOf(null);if(S.busy||i<0||S.done[a])return;const t=S.tiles[id];if(t.at)return;t.at=[a,i];s[i]=id;if(s.indexOf(null)<0)check(a);ui()}
+function lift(a,i){const id=S.slots[a][i];S.active=a;if(id!=null&&!S.lock[a][i]&&!S.busy){S.slots[a][i]=null;S.tiles[id].at=null}ui()}
+function back(){const a=S.active;for(let i=S.slots[a].length-1;i>=0;i--)if(S.slots[a][i]!=null&&!S.lock[a][i]){lift(a,i);return}}
+function check(a){const w=P.words[a],ok=S.slots[a].map((id,i)=>S.tiles[id].c==w[i]);
+ if(ok.every(Boolean)){S.done[a]=true;S.lock[a].fill(true);if(a==1)S.called=S.stage;
+ if(S.done[other(a)]){S.stage=3;S.msg='';day.res[day.i]={called:S.called,misses:S.misses,given:S.given};keep();ui();go();return}
+ S.active=other(a);if(S.stage<2)S.stage++;S.msg=a==0?'That is the word. The map pulls back.':'Named it. Now finish the story.';go()}
+ else{S.misses++;S.busy=true;const n=ok.filter(Boolean).length;S.msg=n?`${n} in the right place. ${n>1?'They stay':'It stays'}.`:'Not that. The letters go back.';
+ ok.forEach((o,i)=>S.lock[a][i]=S.lock[a][i]||o);
+ setTimeout(()=>{S.slots[a].forEach((id,i)=>{if(!S.lock[a][i]){S.tiles[id].at=null;S.slots[a][i]=null}});S.busy=false;ui()},700)}}
+function help(){if(S.busy)return;if(S.stage<2){S.stage++;S.msg='A little more map.';ui();go();return}
+ const a=S.active,w=P.words[a];S.slots[a].forEach((id,i)=>{if(id!=null&&!S.lock[a][i]){S.tiles[id].at=null;S.slots[a][i]=null}});
+ const i=S.slots[a].indexOf(null);let t=S.tiles.find(t=>!t.at&&t.c==w[i]);
+ if(!t){const b=other(a);const j=S.slots[b].findIndex((id,j)=>id!=null&&!S.lock[b][j]&&S.tiles[id].c==w[i]);t=S.tiles[S.slots[b][j]];S.slots[b][j]=null}
+ t.at=[a,i];S.slots[a][i]=t.id;S.lock[a][i]=true;S.given++;S.msg='One letter, given.';if(S.slots[a].indexOf(null)<0)check(a);ui()}
+function shuffle(){const o=S.order;for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}ui()}
+const HOW=['Called it from the coast.','Called it from a corner of the map.','Called it from the whole outline.'];
+const tally=S=>[S.misses?`${S.misses} ${S.misses>1?'misses':'miss'}`:'No misses',S.given?`${S.given} ${S.given>1?'letters':'letter'} given`:''].filter(Boolean).join(', ')+'.';
+function ui(){const fin=S.done[0]&&S.done[1];
+ document.body.classList.toggle('fin',fin);
+ $('#blank').textContent=S.done[0]?P.word.toLowerCase():'';$('#blank').className=S.done[0]?'ok':'';
+ $('#rows').innerHTML=P.words.map((w,a)=>`<div><div class="lab">${NAMES[a]}<span>${S.done[a]?'':w.length+' letters'}</span></div><div class="slots" style="--n:${w.length}">${[...w].map((_,i)=>{const id=S.slots[a][i],k=S.lock[a][i],next=S.active==a&&S.slots[a].indexOf(null)==i; return `<button class="slot ${k?'lock':''} ${next?'next':''}" data-s="${a},${i}" aria-label="${NAMES[a]}, letter ${i+1}${id!=null?', '+S.tiles[id].c:', empty'}">${id!=null?S.tiles[id].c:''}</button>`}).join('')}</div></div>`).join('');
+ $('#msg').textContent=S.msg;
+  const n=S.order.length,cols=Math.ceil(n/3),long=n%3||3,key=id=>{const t=S.tiles[id];return `<button class="tile" data-t="${id}" ${t.at?'disabled aria-label="used"':''}>${t.at?'':t.c}</button>`};let from=0;
+ $('#keys').style.setProperty('--c',Math.max(5,cols));$('#keys').innerHTML=[0,1,2].map(r=>{const c=r<long?cols:cols-1,part=S.order.slice(from,from+=c);return `<div>${part.map(key).join('')}</div>`}).join('');kick();
+ $('#help').textContent=S.stage<2?'More map':'Give a letter';
+ $('#count').textContent=`${day.i+1} of ${SET.length}`;
+ if(fin){$('#verdict').textContent=HOW[S.called];$('#tally').textContent=tally(S);$('#next').textContent=day.i<SET.length-1?'Next country':'See all five'}
+}
+/* ---------- the day ---------- */
+function round(){P=SET[day.i];D=DATA[P.country];cam=null;press.length=0;for(const k in amp)delete amp[k];reset();
+ const [a,b]=P.story.split('{}');$('#story').innerHTML=a+'<span id="blank"></span>'+b;$('#told').innerHTML=a+`<mark>${P.word.toLowerCase()}</mark>`+b;
+ $('#more2').textContent=P.more;$('#src').textContent='Source: '+P.source[0];$('#src').href=P.source[1];
+ const h=$('#card h2');h.textContent=P.country;h.style.setProperty('--len',P.country.length);
+ show('app');ui();go(1);kick();scrollTo(0,0)}
+function show(v){document.body.dataset.view=v}
+const coast=()=>day.res.filter(r=>r.called==0).length;
+function head(){const n=coast(),t=SET.length;return n==t?'All five from the coast.':n?`${n} of ${t} from the coast.`:'All five found.'}
+function summary(){show('sum');scrollTo(0,0);$('#sum h2').textContent=head();
+ const m=day.res.reduce((a,r)=>({misses:a.misses+r.misses,given:a.given+r.given}),{misses:0,given:0});$('#sum .t').textContent=tally(m);
+ $('#list').innerHTML=SET.map((q,i)=>`<li><canvas data-c="${q.country}"></canvas><div><b>${q.country}</b><span>${['From the coast','From a corner of the map','From the whole outline'][day.res[i].called]}</span></div></li>`).join('');
+ for(const c of document.querySelectorAll('#list canvas')){const r=Math.min(3,devicePixelRatio||2),w=56;c.width=c.height=w*r;const x=c.getContext('2d');x.scale(r,r);const g={type:'MultiPolygon',coordinates:DATA[c.dataset.c].lo};
+ x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--land');x.beginPath();geoPath(geoMercator().fitExtent([[2,2],[w-2,w-2]],g),x)(g);x.fill()}}
+function next(){day.i++;keep();day.i<SET.length?round():summary()}
+function start(){if(day.res[day.i]&&day.i<SET.length)day.i++;day.i<SET.length?round():summary()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t)place(+d.t);else if(d.s)lift(...d.s.split(',').map(Number));else if(b.id=='shuf')shuffle();else if(b.id=='del')back();else if(b.id=='help')help();
+ else if(b.id=='play')start();else if(b.id=='next')next();
+ else if(b.id=='again'){day={i:0,res:[]};keep();round()}
+ else if(b.id=='share'){const n=['coast','corner','outline'].map((w,k)=>[day.res.filter(r=>r.called==k).length,w]).filter(q=>q[0]).map(q=>`${q[0]} from the ${q[1]}`).join(', ');
+ const t=`Outlandish\n${head()}\n${n}. ${$('#sum .t').textContent}\n${location.origin.startsWith('http')?location.origin:''}`.trim();(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'})).catch(()=>{})}});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||document.body.dataset.view!='app')return;if(e.key=='Backspace')back();else if(/^[a-z]$/i.test(e.key)){const t=S.tiles.find(t=>!t.at&&t.c==e.key.toUpperCase());if(t)place(t.id)}});
+{const c=$('#globe'),x=c.getContext('2d'),n=1000;c.width=c.height=n;x.scale(10,10);x.beginPath();x.moveTo(0,0);x.lineTo(56,0);x.lineTo(56,44);x.lineTo(100,44);x.lineTo(100,100);x.lineTo(0,100);x.closePath();x.clip();x.fillStyle='#FE704E';const R=42,cx=44,cy=56,L=[-.42,-.74,.52],ti=.42;
+ for(let a=-88;a<=88;a+=4.4){const f=a*Math.PI/180;for(let l=-180;l<180;l+=.5){const g=l*Math.PI/180,X=Math.cos(f)*Math.sin(g),y0=-Math.sin(f),z0=Math.cos(f)*Math.cos(g),Y=y0*Math.cos(ti)+z0*Math.sin(ti),Z=-y0*Math.sin(ti)+z0*Math.cos(ti);if(Z<.02)continue;const d=Math.max(0,X*L[0]+Y*L[1]+Z*L[2]),w=.34+1.05*Math.pow(d,1.25);x.beginPath();x.arc(cx+R*X,cy+R*Y,w*.78*Math.max(.35,Math.sqrt(Z)),0,7);x.fill()}}
+ x.strokeStyle='#FE704E';x.lineWidth=.6;x.beginPath();x.arc(cx,cy,R-.3,0,7);x.stroke()}
+$('#today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+{const d=day.res.length;$('#play').textContent=d>=SET.length?'See all five':d?`Keep going, ${d} of ${SET.length} done`:'Play today’s five'}
+document.fonts.ready.then(()=>{if(S){go(1);kick()}});new ResizeObserver(()=>{if(S&&document.body.dataset.view=='app'){go(1);kick()}}).observe($('#plate'));
