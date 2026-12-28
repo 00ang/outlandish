@@ -5,7 +5,7 @@ const NE=process.env.NE_DIR,read=f=>JSON.parse(fs.readFileSync(f));
 const atlas=r=>{const t=read(`node_modules/world-atlas/countries-${r}.json`);return feature(t,t.objects.countries).features};
 const hi=atlas('10m'),lo=atlas('50m');
 // [name, box to keep, decimals for the close view, window for neighbours, smallest river rank]
-const SET=[['Japan',[128.5,30,146.5,46],3,[100,5,170,62],7],['Australia',[112,-44.5,154.5,-9.5],2,[85,-58,190,22],5],['Iceland',[-25,63,-13,67],3,[-80,45,45,84],9],['Sweden',[10.5,55,24.5,69.5],3,[-25,44,55,76],6],['Portugal',[-9.8,36.8,-6,42.3],3,[-35,24,30,62],7]];
+const SET=[['Norway',[4,57.5,31.5,71.5],3,[-25,44,60,78],7],['Italy',[6.5,35.4,18.8,47.2],3,[-20,25,45,60],7],['Mexico',[-118.5,14.4,-86.5,32.8],2,[-150,-15,-50,60],6],['Vietnam',[102,8,110,23.5],3,[75,-14,140,42],7],['Ireland',[-10.8,51.3,-5.9,55.5],3,[-30,38,20,68],9]];
 const polys=g=>g.type=='Polygon'?[g.coordinates]:g.coordinates;
 const inside=(b,[w,s,e,n])=>b[1][0]>w&&b[0][0]<e&&b[1][1]>s&&b[0][1]<n;
 const round=(ring,d)=>{const o=[];for(const p of ring){const q=[+p[0].toFixed(d),+p[1].toFixed(d)],l=o.at(-1);if(!l||l[0]!=q[0]||l[1]!=q[1])o.push(q)}return o};
@@ -19,6 +19,6 @@ for(const [name,box,d,win,rank] of SET){const own=f=>f.properties.name==name;
  out[name]={hi:tidy(polys(hi.find(own).geometry),box,d,1e-8),lo:tidy(polys(lo.find(own).geometry),box,2,1e-7),
   near:lo.filter(f=>!own(f)).flatMap(f=>tidy(polys(f.geometry),win,2,3e-6)),rivers:R,
   lakes:lakes.filter(f=>(f.properties.scalerank??9)<=5).flatMap(f=>tidy(polys(f.geometry),box,3,1e-6)),
-  ice:name=='Iceland'?ice.flatMap(f=>tidy(polys(f.geometry),box,3,1e-9)).filter(p=>p[0].every(hit)):[]};
+  ice:name=='Norway'?ice.flatMap(f=>tidy(polys(f.geometry),box,3,1e-9)).filter(p=>p[0].every(hit)):[]};
  console.log(name,Object.entries(out[name]).map(([k,v])=>k+' '+(JSON.stringify(v).length/1024|0)+'K').join(', '))}
 fs.writeFileSync('data.json',JSON.stringify(out));console.log(fs.statSync('data.json').size);

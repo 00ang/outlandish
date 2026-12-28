@@ -1,18 +1,30 @@
 import {geoMercator,geoPath} from 'd3-geo';
 import DATA from './data.json';
-import SET from './stories.js';
-const $=s=>document.querySelector(s),KEY='outlandish-set-1';
+import DAYS from './stories.js';
+const pad=n=>String(n).padStart(2,'0'),now=new Date(),iso=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const DAY=DAYS.filter(d=>d.date<=iso).pop()||DAYS[0],SET=DAY.rounds;
+const $=s=>document.querySelector(s),KEY='outlandish-'+DAY.date;
 const NEAR=['A strip of coast','More of the coast','The whole outline','Where it is'],NAMES=['Missing word','Country'];
 // one fixed scramble per round, so everyone gets the same letters
 function scramble(t,n){const a=[...t];let r=n*7919+17;for(let i=a.length-1;i>0;i--){r=(r*1103515245+12345)%2147483648;const j=Math.floor(r/65536)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.join('')}
 SET.forEach((q,i)=>{q.words=[q.word,q.country.toUpperCase()];q.pool??=scramble(q.words.join(''),i+1)});
-let day={i:0,res:[]};try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.res))day=d}catch{}
+/* ---------- the grid ---------- */
+// a word is [round, 0 for the missing word or 1 for the country]
+const AT={};let ROWS=0,COLS=0;
+SET.forEach((q,i)=>{q.cells=q.words.map((w,a)=>{const [r,c,d]=DAY.grid[w];return [...w].map((ch,n)=>{const y=r+d*n,x=c+(1-d)*n,k=y+','+x;ROWS=Math.max(ROWS,y+1);COLS=Math.max(COLS,x+1);(AT[k]??={y,x,ch,in:[]}).in.push([i,a,n]);return k})})});
+const fresh=()=>({i:0,r:SET.map(()=>({stage:0,misses:0,given:0,called:null,done:[false,false],lock:[[],[]]}))});
+let day=fresh();try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.r)&&d.r.length==SET.length)day=d}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(day))}catch{}};
-let P=SET[Math.min(day.i,SET.length-1)],D=DATA[P.country];
+const over=i=>day.r[i].done[0]&&day.r[i].done[1],found=()=>SET.filter((_,i)=>over(i)).length;
+const known=k=>AT[k].in.some(([i,a])=>day.r[i].done[a]);
+let P=SET[day.i],D=DATA[P.country];
 let S;
-function reset(){S={stage:0,active:0,tiles:[...P.pool].map((c,i)=>({c,id:i,at:null})),order:[...P.pool].map((_,i)=>i),
- slots:P.words.map(w=>Array(w.length).fill(null)),lock:P.words.map(w=>Array(w.length).fill(false)),done:[false,false],
- misses:0,given:0,called:null,busy:false,msg:'Spell both. Every letter gets used once.'}}
+function reset(){const r=day.r[day.i],tiles=[...P.pool].map((c,i)=>({c,id:i,at:null}));let fromGrid=0;
+ S={stage:r.stage,active:0,tiles,slots:P.words.map(w=>Array(w.length).fill(null)),lock:P.words.map(w=>Array(w.length).fill(false)),done:[...r.done],misses:r.misses,given:r.given,called:r.called,busy:false,msg:''};
+ P.words.forEach((w,a)=>[...w].forEach((c,n)=>{const g=known(P.cells[a][n]);if(g||r.done[a]||r.lock[a].includes(n)){const t=tiles.find(t=>!t.at&&t.c==c);t.at=[a,n];S.slots[a][n]=t.id;S.lock[a][n]=true;if(g&&!r.done[a])fromGrid++}}));
+ S.order=tiles.filter(t=>!t.at).map(t=>t.id);S.active=S.done[0]?1:0;
+ S.msg=fromGrid?`${fromGrid} ${fromGrid>1?'letters':'letter'} from the grid. Use the rest once.`:'Spell both. Every letter gets used once.'}
+function save(){const r=day.r[day.i];Object.assign(r,{stage:Math.min(S.stage,2),misses:S.misses,given:S.given,called:S.called,done:[...S.done],lock:S.lock.map((l,a)=>l.flatMap((k,n)=>k&&!known(P.cells[a][n])?[n]:[]))});keep()}
 /* ---------- map ---------- */
 const cv=$('#map');let cam=null,anim=0;
 const kOf=(v,W,H)=>Math.min(W/v[2],H/v[3])*6371*Math.cos(v[1]*Math.PI/180),kAt=(i,j)=>Math.sqrt(kOf(P.view[i],W,H)*kOf(P.view[j],W,H));
@@ -81,16 +93,16 @@ function lift(a,i){const id=S.slots[a][i];S.active=a;if(id!=null&&!S.lock[a][i]&
 function back(){const a=S.active;for(let i=S.slots[a].length-1;i>=0;i--)if(S.slots[a][i]!=null&&!S.lock[a][i]){lift(a,i);return}}
 function check(a){const w=P.words[a],ok=S.slots[a].map((id,i)=>S.tiles[id].c==w[i]);
  if(ok.every(Boolean)){S.done[a]=true;S.lock[a].fill(true);if(a==1)S.called=S.stage;
- if(S.done[other(a)]){S.stage=3;S.msg='';day.res[day.i]={called:S.called,misses:S.misses,given:S.given};keep();ui();go();return}
- S.active=other(a);if(S.stage<2)S.stage++;S.msg=a==0?'That is the word. The map pulls back.':'Named it. Now finish the story.';go()}
+ if(S.done[other(a)]){S.stage=3;S.msg='';save();ui();go();return}
+ S.active=other(a);if(S.stage<2)S.stage++;S.msg=a==0?'That is the word. The map pulls back.':'Named it. Now finish the story.';save();go()}
  else{S.misses++;S.busy=true;const n=ok.filter(Boolean).length;S.msg=n?`${n} in the right place. ${n>1?'They stay':'It stays'}.`:'Not that. The letters go back.';
- ok.forEach((o,i)=>S.lock[a][i]=S.lock[a][i]||o);
+ ok.forEach((o,i)=>S.lock[a][i]=S.lock[a][i]||o);save();
  setTimeout(()=>{S.slots[a].forEach((id,i)=>{if(!S.lock[a][i]){S.tiles[id].at=null;S.slots[a][i]=null}});S.busy=false;ui()},700)}}
-function help(){if(S.busy)return;if(S.stage<2){S.stage++;S.msg='A little more map.';ui();go();return}
+function help(){if(S.busy)return;if(S.stage<2){S.stage++;S.msg='A little more map.';save();ui();go();return}
  const a=S.active,w=P.words[a];S.slots[a].forEach((id,i)=>{if(id!=null&&!S.lock[a][i]){S.tiles[id].at=null;S.slots[a][i]=null}});
  const i=S.slots[a].indexOf(null);let t=S.tiles.find(t=>!t.at&&t.c==w[i]);
  if(!t){const b=other(a);const j=S.slots[b].findIndex((id,j)=>id!=null&&!S.lock[b][j]&&S.tiles[id].c==w[i]);t=S.tiles[S.slots[b][j]];S.slots[b][j]=null}
- t.at=[a,i];S.slots[a][i]=t.id;S.lock[a][i]=true;S.given++;S.msg='One letter, given.';if(S.slots[a].indexOf(null)<0)check(a);ui()}
+ t.at=[a,i];S.slots[a][i]=t.id;S.lock[a][i]=true;S.given++;S.msg='One letter, given.';save();if(S.slots[a].indexOf(null)<0)check(a);ui()}
 function shuffle(){const o=S.order;for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}ui()}
 const HOW=['Called it from the coast.','Called it from a corner of the map.','Called it from the whole outline.'];
 const tally=S=>[S.misses?`${S.misses} ${S.misses>1?'misses':'miss'}`:'No misses',S.given?`${S.given} ${S.given>1?'letters':'letter'} given`:''].filter(Boolean).join(', ')+'.';
@@ -99,38 +111,66 @@ function ui(){const fin=S.done[0]&&S.done[1];
  $('#blank').textContent=S.done[0]?P.word.toLowerCase():'';$('#blank').className=S.done[0]?'ok':'';
  $('#rows').innerHTML=P.words.map((w,a)=>`<div><div class="lab">${NAMES[a]}<span>${S.done[a]?'':w.length+' letters'}</span></div><div class="slots" style="--n:${w.length}">${[...w].map((_,i)=>{const id=S.slots[a][i],k=S.lock[a][i],next=S.active==a&&S.slots[a].indexOf(null)==i; return `<button class="slot ${k?'lock':''} ${next?'next':''}" data-s="${a},${i}" aria-label="${NAMES[a]}, letter ${i+1}${id!=null?', '+S.tiles[id].c:', empty'}">${id!=null?S.tiles[id].c:''}</button>`}).join('')}</div></div>`).join('');
  $('#msg').textContent=S.msg;
-  const n=S.order.length,cols=Math.ceil(n/3),long=n%3||3,key=id=>{const t=S.tiles[id];return `<button class="tile" data-t="${id}" ${t.at?'disabled aria-label="used"':''}>${t.at?'':t.c}</button>`};let from=0;
- $('#keys').style.setProperty('--c',Math.max(5,cols));$('#keys').innerHTML=[0,1,2].map(r=>{const c=r<long?cols:cols-1,part=S.order.slice(from,from+=c);return `<div>${part.map(key).join('')}</div>`}).join('');kick();
+  const n=S.order.length,rows=n>8?3:n>4?2:1,cols=Math.ceil(n/rows),long=n%rows||rows,key=id=>{const t=S.tiles[id];return `<button class="tile" data-t="${id}" ${t.at?'disabled aria-label="used"':''}>${t.at?'':t.c}</button>`};let from=0;
+ $('#keys').style.setProperty('--c',Math.max(5,cols));$('#keys').innerHTML=Array.from({length:rows},(_,r)=>r).map(r=>{const c=r<long?cols:cols-1,part=S.order.slice(from,from+=c);return `<div>${part.map(key).join('')}</div>`}).join('');kick();
  $('#help').textContent=S.stage<2?'More map':'Give a letter';
- $('#count').textContent=`${day.i+1} of ${SET.length}`;
- if(fin){$('#verdict').textContent=HOW[S.called];$('#tally').textContent=tally(S);$('#next').textContent=day.i<SET.length-1?'Next country':'See all five'}
+ if(fin){$('#verdict').textContent=HOW[S.called];$('#tally').textContent=tally(S);$('#next').textContent=found()<SET.length?'Back to the grid':'See the whole grid'}
 }
 /* ---------- the day ---------- */
-function round(){P=SET[day.i];D=DATA[P.country];cam=null;press.length=0;for(const k in amp)delete amp[k];reset();
+function round(){P=SET[day.i];D=DATA[P.country];cam=null;press.length=0;for(const k in amp)delete amp[k];reset();if(over(day.i))S.stage=3;keep();
  const [a,b]=P.story.split('{}');$('#story').innerHTML=a+'<span id="blank"></span>'+b;$('#told').innerHTML=a+`<mark>${P.word.toLowerCase()}</mark>`+b;
  $('#more2').textContent=P.more;$('#src').textContent='Source: '+P.source[0];$('#src').href=P.source[1];
  const h=$('#card h2');h.textContent=P.country;h.style.setProperty('--len',P.country.length);
  show('app');ui();go(1);kick();scrollTo(0,0)}
 function show(v){document.body.dataset.view=v}
-const coast=()=>day.res.filter(r=>r.called==0).length;
-function head(){const n=coast(),t=SET.length;return n==t?'All five from the coast.':n?`${n} of ${t} from the coast.`:'All five found.'}
-function summary(){show('sum');scrollTo(0,0);$('#sum h2').textContent=head();
- const m=day.res.reduce((a,r)=>({misses:a.misses+r.misses,given:a.given+r.given}),{misses:0,given:0});$('#sum .t').textContent=tally(m);
- $('#list').innerHTML=SET.map((q,i)=>`<li><canvas data-c="${q.country}"></canvas><div><b>${q.country}</b><span>${['From the coast','From a corner of the map','From the whole outline'][day.res[i].called]}</span></div></li>`).join('');
- for(const c of document.querySelectorAll('#list canvas')){const r=Math.min(3,devicePixelRatio||2),w=56;c.width=c.height=w*r;const x=c.getContext('2d');x.scale(r,r);const g={type:'MultiPolygon',coordinates:DATA[c.dataset.c].lo};
- x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--land');x.beginPath();geoPath(geoMercator().fitExtent([[2,2],[w-2,w-2]],g),x)(g);x.fill()}}
-function next(){day.i++;keep();day.i<SET.length?round():summary()}
-function start(){if(day.res[day.i]&&day.i<SET.length)day.i++;day.i<SET.length?round():summary()}
+const coast=()=>day.r.filter(r=>r.called==0).length,total=()=>tally(day.r.reduce((a,r)=>({misses:a.misses+r.misses,given:a.given+r.given}),{misses:0,given:0}));
+const head=()=>{const n=coast(),t=SET.length;return n==t?'All five from the coast.':n?`${n} of ${t} from the coast.`:'All five found.'};
+const SHORE=[[24,.13],[13,.28],[4.5,.62]],tone=k=>`rgb(${[12,43,85].map((v,i)=>Math.round(v+([169,210,245][i]-v)*k))})`;
+function board(){show('grid');scrollTo(0,0);const all=found()==SET.length,b=$('#board');
+ if(!all&&over(day.i))day.i=SET.findIndex((_,i)=>!over(i));
+ document.body.classList.toggle('all',all);$('#count').textContent=`${found()} of ${SET.length}`;
+ const box=$('#sea').getBoundingClientRect(),s=Math.max(22,Math.min(40,Math.floor(Math.min((box.width-42)/COLS,(box.height-30)/ROWS))));
+ b.style.cssText=`--s:${s}px;width:${COLS*s}px;height:${ROWS*s}px`;
+ const ks=Object.keys(AT),rects=ks.map(k=>`M${AT[k].x*s} ${AT[k].y*s}h${s}v${s}h${-s}z`).join('');
+ b.innerHTML=`<svg aria-hidden="true" width="${COLS*s}" height="${ROWS*s}">${SHORE.map(([d,k])=>[[2*d+1.3,tone(k)],[2*d-1.3,'#0C2B55']].map(([w,c])=>`<path d="${rects}" fill="${c}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`).join('')).join('')}</svg>`+
+ ks.map(k=>{const q=AT[k],on=known(k),land=q.in.some(([i,a])=>a&&day.r[i].done[a]);return `<button class="cell ${on?(land?'land':'word'):''}" data-k="${k}" style="left:${q.x*s}px;top:${q.y*s}px">${on?q.ch:''}</button>`}).join('');
+ pick(day.i)}
+function pick(i){day.i=i;keep();const q=SET[i],all=found()==SET.length,o=over(i),r=day.r[i];
+ for(const c of document.querySelectorAll('.cell')){const m=AT[c.dataset.k].in.filter(w=>w[0]==i),q=AT[c.dataset.k],on=known(c.dataset.k);
+  c.classList.toggle('sw',!all&&m.some(w=>!w[1]));c.classList.toggle('sc',!all&&m.some(w=>w[1]));
+  c.setAttribute('aria-label',`Row ${q.y+1}, column ${q.x+1}, ${on?q.ch:'empty'}`)}
+ if(all){$('#end h2').textContent=head();$('#end p').textContent=total()+' Tap a word to read its story again.';picture();return}
+ const [a,b]=q.story.split('{}');$('#tale').innerHTML=a+(r.done[0]?`<mark>${q.word.toLowerCase()}</mark>`:'<u></u>')+b;
+ const n=q.cells.flat().filter(known).length,t=q.cells.flat().length;
+ $('#tip').textContent=o?q.country:found()||n?(n?`${n} of ${t} letters in place`:`${t} letters to find`):'Tap a word to choose a story';
+ $('#solve').textContent=o?'Read the story':r.stage||r.misses||r.given||r.lock.some(l=>l.length)?'Keep solving':'Solve this one';thumb(q,r,o)}
+function thumb(q,r,o){const c=$('#thumb'),R=Math.min(3,devicePixelRatio||2),w=c.clientWidth,h=c.clientHeight;if(!w)return;c.width=w*R;c.height=h*R;const x=c.getContext('2d');x.scale(R,R);
+ const d=DATA[q.country],full=o||r.stage==2,v=q.view[r.stage],m=geoMercator();if(full)m.fitExtent([[8,8],[w-8,h-8]],MP('MultiPolygon',d.lo));else m.scale(Math.max(w/v[2],h/v[3])*6371*Math.cos(v[1]*Math.PI/180)).center([v[0],v[1]]).translate([w/2,h/2]).clipExtent([[-40,-40],[w+40,h+40]]);
+ const p=new Path2D();geoPath(m,p)(MP('MultiPolygon',full?d.lo:d.hi));x.lineJoin='round';
+ const rip=[2.5,5.5,9,13,17.5,22.5,28];for(let i=rip.length-1;i>=0;i--){const t=1-i/rip.length;for(const [e,c] of [[.45+.3*t,tone(.16+.6*t)],[-.45-.3*t,'#0C2B55']]){x.strokeStyle=c;x.lineWidth=2*rip[i]+e;x.stroke(p)}}
+ const e=new Path2D();geoPath(m,e)(MP('MultiPolygon',d.near));x.fillStyle='#1C3C6C';x.fill(e);x.fillStyle='#008455';x.fill(p)}
+// the picture people share: the finished grid with its letters taken out, so it gives nothing away
+let shot=null;
+function picture(){const c=document.createElement('canvas'),W=1080,H=1350,s=78;c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#0C2B55';x.fillRect(0,0,W,H);
+ const X=(W-COLS*s)/2,Y=270,p=new Path2D();for(const k in AT)p.rect(X+AT[k].x*s,Y+AT[k].y*s,s,s);x.lineJoin='round';
+ for(const [d,k] of SHORE)for(const [w,f] of [[2*d*2.4+3,tone(k)],[2*d*2.4-3,'#0C2B55']]){x.strokeStyle=x.fillStyle=f;x.lineWidth=w;x.stroke(p);x.fill(p)}
+ for(const k in AT){x.fillStyle=AT[k].in.some(w=>w[1])?'#008455':'#2638C4';x.fillRect(X+AT[k].x*s+3,Y+AT[k].y*s+3,s-6,s-6)}
+ x.fillStyle='#fff';x.font='800 92px Urbanist';x.fillText('Outlandish',76,150);x.font='700 38px Urbanist';x.fillText(head()+' '+total(),78,H-62);
+ c.toBlob(b=>shot=b&&new File([b],'outlandish.png',{type:'image/png'}),'image/png')}
+function share(b){const text=`Outlandish\n${head()} ${total()}\n${location.protocol=='https:'?location.origin:''}`.trim(),f=shot&&navigator.canShare?.({files:[shot]})?{text,files:[shot]}:{text};
+ (navigator.share?navigator.share(f):navigator.clipboard.writeText(text).then(()=>{b.textContent='Copied'})).catch(()=>{})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.t)place(+d.t);else if(d.s)lift(...d.s.split(',').map(Number));else if(b.id=='shuf')shuffle();else if(b.id=='del')back();else if(b.id=='help')help();
- else if(b.id=='play')start();else if(b.id=='next')next();
- else if(b.id=='again'){day={i:0,res:[]};keep();round()}
- else if(b.id=='share'){const n=['coast','corner','outline'].map((w,k)=>[day.res.filter(r=>r.called==k).length,w]).filter(q=>q[0]).map(q=>`${q[0]} from the ${q[1]}`).join(', ');
- const t=`Outlandish\n${head()}\n${n}. ${$('#sum .t').textContent}\n${location.origin.startsWith('http')?location.origin:''}`.trim();(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'})).catch(()=>{})}});
+ if(d.t)place(+d.t);else if(d.s)lift(...d.s.split(',').map(Number));
+ else if(d.k){const w=AT[d.k].in.map(q=>q[0]),n=w.indexOf(day.i),i=w[(n+1)%w.length];if(found()==SET.length){day.i=w[0];round()}else pick(i)}
+ else if(b.id=='shuf')shuffle();else if(b.id=='del')back();else if(b.id=='help')help();
+ else if(b.id=='play'||b.id=='next'||b.id=='leave')board();else if(b.id=='solve')round();
+ else if(b.id=='again'){day=fresh();keep();board()}
+ else if(b.id=='share')share(b)});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||document.body.dataset.view!='app')return;if(e.key=='Backspace')back();else if(/^[a-z]$/i.test(e.key)){const t=S.tiles.find(t=>!t.at&&t.c==e.key.toUpperCase());if(t)place(t.id)}});
 {const c=$('#globe'),x=c.getContext('2d'),n=1000;c.width=c.height=n;x.scale(10,10);x.beginPath();x.moveTo(0,0);x.lineTo(56,0);x.lineTo(56,44);x.lineTo(100,44);x.lineTo(100,100);x.lineTo(0,100);x.closePath();x.clip();x.fillStyle='#FE704E';const R=42,cx=44,cy=56,L=[-.42,-.74,.52],ti=.42;
  for(let a=-88;a<=88;a+=4.4){const f=a*Math.PI/180;for(let l=-180;l<180;l+=.5){const g=l*Math.PI/180,X=Math.cos(f)*Math.sin(g),y0=-Math.sin(f),z0=Math.cos(f)*Math.cos(g),Y=y0*Math.cos(ti)+z0*Math.sin(ti),Z=-y0*Math.sin(ti)+z0*Math.cos(ti);if(Z<.02)continue;const d=Math.max(0,X*L[0]+Y*L[1]+Z*L[2]),w=.34+1.05*Math.pow(d,1.25);x.beginPath();x.arc(cx+R*X,cy+R*Y,w*.78*Math.max(.35,Math.sqrt(Z)),0,7);x.fill()}}
  x.strokeStyle='#FE704E';x.lineWidth=.6;x.beginPath();x.arc(cx,cy,R-.3,0,7);x.stroke()}
 $('#today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-{const d=day.res.length;$('#play').textContent=d>=SET.length?'See all five':d?`Keep going, ${d} of ${SET.length} done`:'Play today’s five'}
+{const d=found();$('#play').textContent=d>=SET.length?'See today’s grid':d?`Keep going, ${d} of ${SET.length} done`:'Play today’s grid'}
+let wide=0;addEventListener('resize',()=>{if(document.body.dataset.view=='grid'&&(innerWidth+'x'+innerHeight)!=wide){wide=innerWidth+'x'+innerHeight;board()}});
 document.fonts.ready.then(()=>{if(S){go(1);kick()}});new ResizeObserver(()=>{if(S&&document.body.dataset.view=='app'){go(1);kick()}}).observe($('#plate'));

@@ -1,29 +1,32 @@
-// The set for the day. Each round: a true story with {} for the missing word, the country, a line for the end, and its source.
-// view: [longitude, latitude, width in km, height in km] for the strip of coast, more of it, the whole outline, and where it is.
-export default [
-{word:'CHICKEN',country:'Japan',
- story:'Every December since 1974, families here have lined up for a Christmas dinner of fried {}.',
- more:'It began as an advertising campaign for Kentucky Fried Chicken. The message has never changed: at Christmas, you eat chicken.',
- source:['Smithsonian Magazine','https://www.smithsonianmag.com/arts-culture/why-japan-is-obsessed-with-kentucky-fried-chicken-on-christmas-1-161666960'],
- view:[[130.72,31.45,170,105],[132.3,33.1,620,390],[137.2,38.1,1500,1750],[134,36,6400,4300]],labels:[['China',112,33],['Korea',127.6,37.4],['Russia',133,50]]},
-{word:'EMUS',country:'Australia',
- story:'In 1932 the government here sent soldiers with machine guns to fight 20,000 {}. The soldiers withdrew.',
- more:'Wheat farmers had asked for help. Thousands of rounds brought down only a small share of the birds, and the papers called it the Emu War.',
- source:['National Geographic','https://www.nationalgeographic.com/history/article/australian-emu-war-history'],
- view:[[113.75,-25.6,330,210],[118.5,-29,1700,1100],[134,-27.2,4500,3900],[138,-20,11500,8200]],labels:[['Indonesia',113,-1],['New Zealand',171,-37],['Papua New Guinea',146,-4]]},
-{word:'SAUSAGES',country:'Iceland',pool:'NSAGEISUDALSCEA',
- story:'On October 24, 1975, nine in ten women here refused to work, cook or mind the children. The shops ran out of {}.',
- more:'Fathers took their children to the office and cooked the one dinner they could manage. Iceland calls it the Women’s Day Off.',
- source:['BBC News','https://bbc.in/38VjfCe'],
- view:[[-13.95,64.98,95,60],[-16.2,65.25,330,190],[-18.75,64.98,560,370],[-14,63.2,3300,2300]],labels:[['Greenland',-42,68],['Norway',9,61.6],['Britain',-2,53.2]]},
-{word:'RIGHT',country:'Sweden',
- story:'At 4:50 a.m. on September 3, 1967, all traffic here stopped. Ten minutes later, everyone drove on the {}.',
- more:'Swedes had kept to the left since the 1700s, even though most of their cars had the steering wheel on the left too. The day is still called Dagen H.',
- source:['Popular Science','https://www.popsci.com/technology/sweden-switch-sides-of-road/'],
- view:[[18.75,59.35,120,75],[15.6,57.6,640,400],[16.8,62.2,900,1680],[15,59,3600,2500]],labels:[['Norway',8.6,61.2],['Finland',26.5,63],['Poland',19.5,52],['Britain',-1.8,53]]},
-{word:'CARNATIONS',country:'Portugal',
- story:'On April 25, 1974, soldiers here ended more than 40 years of dictatorship and hardly fired a shot. People put {} in their rifles.',
- more:'Celeste Caeiro had an armful from the restaurant where she worked. A soldier asked her for a cigarette. She had none, so she gave him a flower.',
- source:['The Portugal News','https://theportugalnews.com/news/2024-04-25/whats-is-so-special-about-25-april-for-portugal/87931'],
- view:[[-9.1,38.62,105,66],[-8.7,39.3,330,210],[-8,39.55,360,610],[-3,43.5,3000,2100]],labels:[['Spain',-3.6,40],['France',2.4,46.8],['Morocco',-6,32.6]]}
-];
+// One set for each day. A set holds five true stories and the crossword that joins them.
+// Story: {} marks the missing word. view: [longitude, latitude, width in km, height in km] for the strip of coast, more of it, the whole outline, and where it is.
+// grid: each word as [row, column, 0 for across or 1 for down]. tools/make-grid.py finds a layout.
+export default [{date:'2026-12-27',
+ grid:{NORWAY:[0,7,1],PENGUIN:[4,2,1],ITALY:[4,5,0],CHEESE:[5,0,0],MEXICO:[1,0,1],PASTRY:[8,4,0],VIETNAM:[3,5,1],RATS:[0,3,1],IRELAND:[0,2,0],BANKS:[10,0,0]},
+ rounds:[
+{word:'PENGUIN',country:'Norway',
+ story:'The king’s guard here has a major general who lives at a zoo in Scotland. He is a {}.',
+ more:'The guard adopted its first in 1972. Sir Nils Olav, the third to hold the post, was made a major general in 2023.',
+ source:['Guinness World Records','https://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192'],
+ view:[[14.2,68.2,230,146],[14,66.6,820,520],[16,65,1500,1900],[13,62.5,3800,2600]],labels:[['Sweden',15.5,61],['Finland',26.5,63.5],['Britain',-2,54.5],['Iceland',-18.7,65]]},
+{word:'CHEESE',country:'Italy',
+ story:'Since 1953, a bank here has accepted {} as security for loans. It ages in the bank’s own vaults.',
+ more:'Parmigiano-Reggiano can take three years to mature, and its makers need money sooner. The bank, Credem, looks after the wheels until the loan ends.',
+ source:['Harvard Business School','https://www.library.hbs.edu/working-knowledge/a-bank-that-takes-parmesan-as-collateral-the-cheese-stands-a-loan'],
+ view:[[11.2,42.5,130,82],[12,42,520,330],[12.5,41.5,1100,1300],[13,43,3000,2100]],labels:[['France',2.6,46.6],['Spain',-3.6,40],['Greece',22,39.4],['Tunisia',9.4,34.6]]},
+{word:'PASTRY',country:'Mexico',
+ story:'In 1838, French warships blockaded this country’s ports. One of France’s demands was 60,000 pesos for a looted {} shop.',
+ more:'The shop had been valued at less than 1,000. The fight took its name from the shop, and it ended when the government agreed to pay France 600,000 pesos.',
+ source:['History','https://www.history.com/articles/pastry-war-france-mexico'],
+ view:[[-114.5,27.9,270,170],[-111.5,27.2,1300,820],[-102,24,3200,2200],[-98,22,6200,4300]],labels:[['United States',-98,37],['Guatemala',-90.3,13],['Cuba',-78.6,24]]},
+{word:'RATS',country:'Vietnam',
+ story:'In 1902, colonial officials here paid one cent for every tail handed in. Soon people were breeding {}.',
+ more:'Tails were meant to prove a kill. Then healthy animals were seen running around without one. Historian Michael Vann found the story in France, in a file about the “destruction of animals.”',
+ source:['Atlas Obscura','https://www.atlasobscura.com/articles/hanoi-rat-massacre-1902'],
+ view:[[106.9,20.5,200,126],[107,18.6,760,480],[106,16,900,1700],[108,15.5,4300,3000]],labels:[['China',110,26],['Thailand',101,15.5],['Philippines',121.6,16.5]]},
+{word:'BANKS',country:'Ireland',
+ story:'In 1970, the {} here went on strike and stayed shut for six months. People cashed their paychecks at the pub.',
+ more:'Pubs already did it for dockworkers. When the checkbooks ran out, people made their own, some of them on cigarette packs and toilet paper.',
+ source:['Culture Trip','https://theculturetrip.com/europe/ireland/articles/how-pubs-in-ireland-literally-saved-the-countrys-economy'],
+ view:[[-10,51.85,135,86],[-9.2,52.4,340,215],[-8,53.4,330,480],[-6,53.5,2300,1600]],labels:[['Britain',-1.6,52.6],['France',1.5,48]]}
+]}];
