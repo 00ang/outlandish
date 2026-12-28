@@ -1,0 +1,332 @@
+{
+ "date": "2027-01-01",
+ "grid": {
+  "PANAMA": [
+   7,
+   3,
+   0
+  ],
+  "SALT": [
+   6,
+   4,
+   1
+  ],
+  "DENMARK": [
+   3,
+   6,
+   1
+  ],
+  "BRAZIL": [
+   5,
+   8,
+   1
+  ],
+  "LEFT": [
+   9,
+   1,
+   0
+  ],
+  "SNAKES": [
+   4,
+   2,
+   0
+  ],
+  "SKIING": [
+   0,
+   3,
+   1
+  ],
+  "CANAL": [
+   5,
+   1,
+   1
+  ],
+  "SWEDEN": [
+   0,
+   3,
+   0
+  ],
+  "INDIA": [
+   2,
+   0,
+   0
+  ]
+ },
+ "rounds": [
+  {
+   "country": "Brazil",
+   "word": "SNAKES",
+   "story": "People here joked that {} would smoke before the country joined World War II. Then it joined.",
+   "more": "Its soldiers wore the joke on their sleeves: a snake with a pipe. About 25,000 of them went to fight in Italy.",
+   "source": [
+    "Pesquisa FAPESP",
+    "https://revistapesquisa.fapesp.br/en/for-whom-did-the-snake-smoke/"
+   ],
+   "view": [
+    [
+     -44.2,
+     -23.05,
+     230,
+     146
+    ],
+    [
+     -43,
+     -22,
+     950,
+     602
+    ],
+    [
+     -54.4,
+     -14.2,
+     4216.4,
+     4329
+    ],
+    [
+     -54,
+     -15,
+     8500,
+     6000
+    ]
+   ],
+   "labels": [
+    [
+     "Argentina",
+     -65,
+     -35
+    ],
+    [
+     "Peru",
+     -75.5,
+     -9.5
+    ],
+    [
+     "Colombia",
+     -73,
+     4
+    ]
+   ]
+  },
+  {
+   "country": "India",
+   "word": "SALT",
+   "story": "In 1930, a crowd here walked 240 miles to the sea to gather {}, in defiance of the law.",
+   "more": "Gandhi was protesting a British tax. Nearly 60,000 people were arrested in marches like this one, and independence came in 1947.",
+   "source": [
+    "History",
+    "https://www.history.com/topics/india/salt-march"
+   ],
+   "view": [
+    [
+     72.1,
+     21.4,
+     300,
+     190
+    ],
+    [
+     71,
+     21.8,
+     950,
+     602
+    ],
+    [
+     82.8,
+     21.1,
+     3021.3,
+     3191.3
+    ],
+    [
+     80,
+     21,
+     6500,
+     4600
+    ]
+   ],
+   "labels": [
+    [
+     "China",
+     93,
+     33.5
+    ],
+    [
+     "Pakistan",
+     67.5,
+     29
+    ],
+    [
+     "Sri Lanka",
+     81,
+     5.2
+    ]
+   ]
+  },
+  {
+   "country": "Denmark",
+   "word": "SKIING",
+   "story": "In the capital here, people go {} on the roof of a power plant.",
+   "more": "The plant burns the city’s trash. Its slope is 450 meters long and covered in a green plastic mat, so nobody has to wait for snow.",
+   "source": [
+    "World Economic Forum",
+    "https://www.weforum.org/stories/2019/02/weve-got-this-mountain-of-trash-why-dont-we-ski-down-it/"
+   ],
+   "view": [
+    [
+     11,
+     55.45,
+     130,
+     82
+    ],
+    [
+     10.7,
+     55.8,
+     360,
+     228
+    ],
+    [
+     11.6,
+     56.2,
+     433.6,
+     345.2
+    ],
+    [
+     10.5,
+     56,
+     1800,
+     1270
+    ]
+   ],
+   "labels": [
+    [
+     "Sweden",
+     15,
+     58
+    ],
+    [
+     "Germany",
+     10.4,
+     52.2
+    ],
+    [
+     "Norway",
+     8.6,
+     60
+    ],
+    [
+     "Poland",
+     18,
+     53
+    ]
+   ]
+  },
+  {
+   "country": "Panama",
+   "word": "CANAL",
+   "story": "In 1928, an American swam the {} here. He was charged by weight, like a ship: 36 cents.",
+   "more": "Richard Halliburton weighed 140 pounds. His is still the lowest toll ever paid.",
+   "source": [
+    "Guinness World Records",
+    "https://www.guinnessworldrecords.com/world-records/lowest-toll-panama-canal"
+   ],
+   "view": [
+    [
+     -80.2,
+     7.7,
+     200,
+     127
+    ],
+    [
+     -80,
+     8.3,
+     480,
+     304
+    ],
+    [
+     -80.1,
+     8.4,
+     640.2,
+     264.2
+    ],
+    [
+     -79.5,
+     9,
+     2200,
+     1550
+    ]
+   ],
+   "labels": [
+    [
+     "Colombia",
+     -74.5,
+     6.2
+    ],
+    [
+     "Costa Rica",
+     -84.6,
+     11
+    ],
+    [
+     "Ecuador",
+     -78.8,
+     0.2
+    ]
+   ]
+  },
+  {
+   "word": "LEFT",
+   "country": "Sweden",
+   "story": "Until a Sunday morning in 1967, everyone here drove on the {}. Then all traffic stopped, and ten minutes later they changed sides.",
+   "more": "The switch came at 5 a.m. on September 3. Most Swedish cars already had the steering wheel on that side, which suits driving on the right.",
+   "source": [
+    "Popular Science",
+    "https://www.popsci.com/technology/sweden-switch-sides-of-road/"
+   ],
+   "view": [
+    [
+     18.75,
+     59.35,
+     120,
+     75
+    ],
+    [
+     15.6,
+     57.6,
+     640,
+     400
+    ],
+    [
+     16.8,
+     62.2,
+     900,
+     1680
+    ],
+    [
+     15,
+     59,
+     3600,
+     2500
+    ]
+   ],
+   "labels": [
+    [
+     "Norway",
+     8.6,
+     61.2
+    ],
+    [
+     "Finland",
+     26.5,
+     63
+    ],
+    [
+     "Poland",
+     19.5,
+     52
+    ],
+    [
+     "Britain",
+     -1.8,
+     53
+    ]
+   ]
+  }
+ ]
+}

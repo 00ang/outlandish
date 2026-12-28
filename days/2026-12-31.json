@@ -1,0 +1,332 @@
+{
+ "date": "2026-12-31",
+ "grid": {
+  "SAUSAGES": [
+   7,
+   0,
+   0
+  ],
+  "COLOMBIA": [
+   0,
+   1,
+   1
+  ],
+  "INCOME": [
+   2,
+   6,
+   1
+  ],
+  "LYRICS": [
+   2,
+   3,
+   1
+  ],
+  "SPAIN": [
+   7,
+   7,
+   1
+  ],
+  "GOATS": [
+   9,
+   5,
+   0
+  ],
+  "MOROCCO": [
+   4,
+   1,
+   0
+  ],
+  "FINLAND": [
+   11,
+   2,
+   0
+  ],
+  "ICELAND": [
+   0,
+   0,
+   0
+  ],
+  "HIPPOS": [
+   4,
+   9,
+   1
+  ]
+ },
+ "rounds": [
+  {
+   "country": "Finland",
+   "word": "INCOME",
+   "story": "Speeding fines here depend on the driver’s {}. In 2023, one man had to pay €121,000.",
+   "more": "He was driving about 19 mph over the limit. Police can look up what a driver earns on their phones.",
+   "source": [
+    "The Guardian",
+    "https://www.inkl.com/news/finnish-businessman-hit-with-121-000-speeding-fine"
+   ],
+   "view": [
+    [
+     22.1,
+     60.25,
+     140,
+     89
+    ],
+    [
+     22.6,
+     60.7,
+     460,
+     291
+    ],
+    [
+     26.1,
+     64.9,
+     513.4,
+     1136.6
+    ],
+    [
+     25,
+     63.5,
+     3000,
+     2200
+    ]
+   ],
+   "labels": [
+    [
+     "Sweden",
+     15.5,
+     62
+    ],
+    [
+     "Russia",
+     36,
+     62
+    ],
+    [
+     "Estonia",
+     25.8,
+     58.7
+    ]
+   ]
+  },
+  {
+   "country": "Morocco",
+   "word": "GOATS",
+   "story": "In the southwest here, {} climb trees to eat the fruit, sometimes more than a dozen to a tree.",
+   "more": "The tree is the argan. They spit out its seeds, which helps new trees grow. Some farmers now coax their animals up for tourists.",
+   "source": [
+    "National Geographic",
+    "https://www.nationalgeographic.com/animals/article/moroccos-tree-climbing-goats"
+   ],
+   "view": [
+    [
+     -5.6,
+     35.6,
+     140,
+     89
+    ],
+    [
+     -5.3,
+     35,
+     480,
+     304
+    ],
+    [
+     -9,
+     28.7,
+     1552.3,
+     1610.6
+    ],
+    [
+     -6,
+     32.5,
+     3000,
+     2100
+    ]
+   ],
+   "labels": [
+    [
+     "Spain",
+     -3.6,
+     39.8
+    ],
+    [
+     "Algeria",
+     2.5,
+     31
+    ],
+    [
+     "Portugal",
+     -8.2,
+     39.8
+    ]
+   ]
+  },
+  {
+   "country": "Colombia",
+   "word": "HIPPOS",
+   "story": "In the 1980s, a drug lord smuggled four {} into this country for his private zoo. About 200 now live in the wild.",
+   "more": "After Pablo Escobar died in 1993, they were left on his estate. They got into the country’s longest river and kept breeding.",
+   "source": [
+    "A-Z Animals",
+    "https://a-z-animals.com/articles/how-cocaine-hippos-became-an-invasive-species/"
+   ],
+   "view": [
+    [
+     -74.6,
+     11,
+     200,
+     127
+    ],
+    [
+     -74,
+     10.6,
+     700,
+     443
+    ],
+    [
+     -73,
+     4.1,
+     1345.2,
+     1850.4
+    ],
+    [
+     -73,
+     4,
+     4200,
+     3000
+    ]
+   ],
+   "labels": [
+    [
+     "Venezuela",
+     -65.5,
+     7.2
+    ],
+    [
+     "Peru",
+     -75,
+     -7.5
+    ],
+    [
+     "Brazil",
+     -61,
+     -4
+    ],
+    [
+     "Panama",
+     -80.5,
+     9.6
+    ]
+   ]
+  },
+  {
+   "country": "Spain",
+   "word": "LYRICS",
+   "story": "The national anthem here has no official {}. A contest once found some, and they were dropped within days.",
+   "more": "The tune is a military march from 1761. The winning entry began with “Viva España,” a phrase tied to the dictator Franco.",
+   "source": [
+    "Classic FM",
+    "https://amp.classicfm.com/discover-music/periods-genres/national-anthems/spanish-national-anthem-no-words/"
+   ],
+   "view": [
+    [
+     -8.8,
+     42.5,
+     140,
+     89
+    ],
+    [
+     -7.8,
+     43,
+     420,
+     266
+    ],
+    [
+     -2.5,
+     39.9,
+     1154.7,
+     859.1
+    ],
+    [
+     -3.5,
+     40,
+     2500,
+     1750
+    ]
+   ],
+   "labels": [
+    [
+     "France",
+     2.4,
+     46
+    ],
+    [
+     "Portugal",
+     -8.1,
+     39.6
+    ],
+    [
+     "Morocco",
+     -6,
+     32.8
+    ],
+    [
+     "Algeria",
+     3,
+     35
+    ]
+   ]
+  },
+  {
+   "word": "SAUSAGES",
+   "country": "Iceland",
+   "story": "On October 24, 1975, nine in ten women here refused to work, cook or mind the children. The shops ran out of {}.",
+   "more": "Fathers took their children to the office and cooked the one dinner they could manage. Iceland calls it the Women’s Day Off.",
+   "source": [
+    "BBC News",
+    "https://bbc.in/38VjfCe"
+   ],
+   "view": [
+    [
+     -13.95,
+     64.98,
+     95,
+     60
+    ],
+    [
+     -16.2,
+     65.25,
+     330,
+     190
+    ],
+    [
+     -18.75,
+     64.98,
+     560,
+     370
+    ],
+    [
+     -14,
+     63.2,
+     3300,
+     2300
+    ]
+   ],
+   "labels": [
+    [
+     "Greenland",
+     -42,
+     68
+    ],
+    [
+     "Norway",
+     9,
+     61.6
+    ],
+    [
+     "Britain",
+     -2,
+     53.2
+    ]
+   ]
+  }
+ ]
+}

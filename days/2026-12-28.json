@@ -1,0 +1,332 @@
+{
+ "date": "2026-12-28",
+ "grid": {
+  "SPARROWS": [
+   1,
+   1,
+   0
+  ],
+  "BOBSLED": [
+   0,
+   6,
+   1
+  ],
+  "COFFINS": [
+   3,
+   0,
+   0
+  ],
+  "SINGING": [
+   1,
+   8,
+   1
+  ],
+  "ESTONIA": [
+   0,
+   1,
+   1
+  ],
+  "MALTA": [
+   6,
+   0,
+   0
+  ],
+  "JAMAICA": [
+   5,
+   4,
+   1
+  ],
+  "GHANA": [
+   11,
+   0,
+   0
+  ],
+  "CHINA": [
+   10,
+   4,
+   0
+  ],
+  "MEDAL": [
+   8,
+   1,
+   0
+  ]
+ },
+ "rounds": [
+  {
+   "country": "China",
+   "word": "SPARROWS",
+   "story": "In 1958, people here were told to bang pots and pans until the {} fell from the sky.",
+   "more": "They were on a list of four pests, with rats, flies and mosquitoes. Killing them helped bring on one of the worst famines in history.",
+   "source": [
+    "Down To Earth",
+    "https://www.downtoearth.org.in/amp/story/wildlife-biodiversity/world-sparrow-day-2025-chairman-mao-and-passer-montanus"
+   ],
+   "view": [
+    [
+     121.9,
+     37.1,
+     300,
+     190
+    ],
+    [
+     120.8,
+     37.2,
+     950,
+     600
+    ],
+    [
+     104.2,
+     35.9,
+     5498.1,
+     3922.7
+    ],
+    [
+     106,
+     32,
+     7600,
+     5400
+    ]
+   ],
+   "labels": [
+    [
+     "Mongolia",
+     104,
+     46.8
+    ],
+    [
+     "India",
+     79,
+     23
+    ],
+    [
+     "Japan",
+     138,
+     36.5
+    ],
+    [
+     "Russia",
+     100,
+     56
+    ]
+   ]
+  },
+  {
+   "country": "Jamaica",
+   "word": "BOBSLED",
+   "story": "In 1988, this tropical island sent a {} team to the Winter Olympics.",
+   "more": "Two American businessmen had seen a pushcart race here and thought it looked like the same sport. The team crashed, and its story became the film “Cool Runnings.”",
+   "source": [
+    "History",
+    "https://www.history.com/articles/jamaican-bobsled-team-1988-sensation"
+   ],
+   "view": [
+    [
+     -76.95,
+     17.9,
+     70,
+     44
+    ],
+    [
+     -77.1,
+     18.05,
+     150,
+     95
+    ],
+    [
+     -77.3,
+     18.1,
+     224.7,
+     89.9
+    ],
+    [
+     -78,
+     18.5,
+     2400,
+     1700
+    ]
+   ],
+   "labels": [
+    [
+     "Cuba",
+     -78.5,
+     21.7
+    ],
+    [
+     "Haiti",
+     -72.6,
+     19.2
+    ],
+    [
+     "Honduras",
+     -86.3,
+     14.8
+    ]
+   ]
+  },
+  {
+   "country": "Malta",
+   "word": "MEDAL",
+   "story": "In April 1942, a king gave a {} to everyone on this island at once.",
+   "more": "It was the George Cross, for holding out under months of bombing. It has been on the flag since 1943.",
+   "source": [
+    "The Gazette",
+    "https://www.thegazette.co.uk/all-notices/content/100008"
+   ],
+   "view": [
+    [
+     14.47,
+     35.88,
+     22,
+     14
+    ],
+    [
+     14.4,
+     35.94,
+     42,
+     27
+    ],
+    [
+     14.4,
+     36,
+     35,
+     28.9
+    ],
+    [
+     14.5,
+     37.5,
+     1500,
+     1050
+    ]
+   ],
+   "labels": [
+    [
+     "Italy",
+     15.6,
+     40.6
+    ],
+    [
+     "Tunisia",
+     9.5,
+     35.3
+    ],
+    [
+     "Libya",
+     14.5,
+     32.2
+    ]
+   ]
+  },
+  {
+   "country": "Ghana",
+   "word": "COFFINS",
+   "story": "Carpenters around the capital here make {} shaped like fish, cars and cocoa pods.",
+   "more": "Each one suits a life: a fish for a fisherman, a cocoa pod for a farmer, a car for a driver. The craft began among the Ga people in the middle of the twentieth century.",
+   "source": [
+    "The Standard",
+    "https://www.standardmedia.co.ke/counties/article/2001556862/in-ghana-larger-than-life-coffins-tell-the-stories-of-the-dead"
+   ],
+   "view": [
+    [
+     0.7,
+     5.8,
+     150,
+     95
+    ],
+    [
+     -0.8,
+     5.4,
+     520,
+     330
+    ],
+    [
+     -1,
+     8,
+     488.1,
+     711.5
+    ],
+    [
+     -1,
+     9,
+     3000,
+     2100
+    ]
+   ],
+   "labels": [
+    [
+     "Ivory Coast",
+     -6.1,
+     7.4
+    ],
+    [
+     "Nigeria",
+     7.5,
+     9.5
+    ],
+    [
+     "Burkina Faso",
+     -1.7,
+     12.6
+    ]
+   ]
+  },
+  {
+   "country": "Estonia",
+   "word": "SINGING",
+   "story": "On summer nights in 1988, crowds here gathered for {}. They wanted out of the Soviet Union, and by 1991 they were free.",
+   "more": "About 100,000 people filled the capital’s song festival grounds, waving a forbidden flag. A week later, an activist gave the movement its name: the Singing Revolution.",
+   "source": [
+    "Estonian World",
+    "https://estonianworld.com/culture/estonia-how-the-singing-revolution-sparked-independence/"
+   ],
+   "view": [
+    [
+     23.5,
+     58.8,
+     130,
+     82
+    ],
+    [
+     23.4,
+     58.7,
+     300,
+     190
+    ],
+    [
+     25,
+     58.6,
+     364.6,
+     235.3
+    ],
+    [
+     25,
+     58.5,
+     1700,
+     1200
+    ]
+   ],
+   "labels": [
+    [
+     "Finland",
+     25.5,
+     61.5
+    ],
+    [
+     "Latvia",
+     25.2,
+     56.9
+    ],
+    [
+     "Russia",
+     31.5,
+     58.5
+    ],
+    [
+     "Sweden",
+     15.8,
+     59.8
+    ]
+   ]
+  }
+ ]
+}

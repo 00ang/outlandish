@@ -1,9 +1,11 @@
 import {geoMercator,geoPath} from 'd3-geo';
-import DATA from './data.json';
-import DAYS from './stories.js';
 const pad=n=>String(n).padStart(2,'0'),now=new Date(),iso=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-const DAY=DAYS.filter(d=>d.date<=iso).pop()||DAYS[0],SET=DAY.rounds;
-const $=s=>document.querySelector(s),KEY='outlandish-'+DAY.date;
+const date=DATES.filter(d=>d<=iso).pop()||DATES[0],$=s=>document.querySelector(s);
+$('#today').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const load=async()=>{for(let n=0;;n++){try{const r=await fetch(`days/${date}.json`);if(r.ok)return await r.json()}catch{}
+ if(n)await new Promise(go=>{const b=$('#play');b.disabled=false;b.textContent='No connection. Try again';b.onclick=()=>{b.onclick=null;b.disabled=true;b.textContent='Loading';go()}})}};
+const DAY=await load(),SET=DAY.rounds,DATA=DAY.maps;
+const KEY='outlandish-'+DAY.date;
 const NEAR=['A strip of coast','More of the coast','The whole outline','Where it is'],NAMES=['Missing word','Country'];
 // one fixed scramble per round, so everyone gets the same letters
 function scramble(t,n){const a=[...t];let r=n*7919+17;for(let i=a.length-1;i>0;i--){r=(r*1103515245+12345)%2147483648;const j=Math.floor(r/65536)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.join('')}
@@ -42,7 +44,7 @@ let W=0,H=0;
 function proj(){return geoMercator().scale(cam.k).center([cam.x,cam.y]).translate([W/2,H/2]).clipExtent([[-40,-40],[W+40,H+40]])}
 function draw(moving){const b=$('#plate').getBoundingClientRect();W=b.width;H=b.height;if(!W)return;
  const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--land'),paper=css.getPropertyValue('--paper');
- const far=cam.k<kAt(2,3),land=MP('MultiPolygon',moving||cam.k<kAt(1,2)?D.lo:D.hi),near=MP('MultiPolygon',D.near);
+ const far=S.stage==3&&cam.k<kAt(2,3),land=MP('MultiPolygon',moving||cam.k<kAt(1,2)?D.lo:D.hi),near=MP('MultiPolygon',D.near);
  const R=Math.min(3,devicePixelRatio||2);
  if(cv.width!=W*R|0||cv.height!=H*R|0){cv.width=W*R;cv.height=H*R}
  const x=cv.getContext('2d');x.setTransform(R,0,0,R,0,0);x.clearRect(0,0,W,H);const p=geoPath(proj(),x),path=g=>{x.beginPath();p(g)};
@@ -108,7 +110,7 @@ const HOW=['Called it from the coast.','Called it from a corner of the map.','Ca
 const tally=S=>[S.misses?`${S.misses} ${S.misses>1?'misses':'miss'}`:'No misses',S.given?`${S.given} ${S.given>1?'letters':'letter'} given`:''].filter(Boolean).join(', ')+'.';
 function ui(){const fin=S.done[0]&&S.done[1];
  document.body.classList.toggle('fin',fin);
- $('#blank').textContent=S.done[0]?P.word.toLowerCase():'';$('#blank').className=S.done[0]?'ok':'';
+ $('#blank').textContent=S.done[0]?(P.shown||P.word.toLowerCase()):'';$('#blank').className=S.done[0]?'ok':'';
  $('#rows').innerHTML=P.words.map((w,a)=>`<div><div class="lab">${NAMES[a]}<span>${S.done[a]?'':w.length+' letters'}</span></div><div class="slots" style="--n:${w.length}">${[...w].map((_,i)=>{const id=S.slots[a][i],k=S.lock[a][i],next=S.active==a&&S.slots[a].indexOf(null)==i; return `<button class="slot ${k?'lock':''} ${next?'next':''}" data-s="${a},${i}" aria-label="${NAMES[a]}, letter ${i+1}${id!=null?', '+S.tiles[id].c:', empty'}">${id!=null?S.tiles[id].c:''}</button>`}).join('')}</div></div>`).join('');
  $('#msg').textContent=S.msg;
   const n=S.order.length,rows=n>8?3:n>4?2:1,cols=Math.ceil(n/rows),long=n%rows||rows,key=id=>{const t=S.tiles[id];return `<button class="tile" data-t="${id}" ${t.at?'disabled aria-label="used"':''}>${t.at?'':t.c}</button>`};let from=0;
@@ -118,7 +120,7 @@ function ui(){const fin=S.done[0]&&S.done[1];
 }
 /* ---------- the day ---------- */
 function round(){P=SET[day.i];D=DATA[P.country];cam=null;press.length=0;for(const k in amp)delete amp[k];reset();if(over(day.i))S.stage=3;keep();
- const [a,b]=P.story.split('{}');$('#story').innerHTML=a+'<span id="blank"></span>'+b;$('#told').innerHTML=a+`<mark>${P.word.toLowerCase()}</mark>`+b;
+ const [a,b]=P.story.split('{}');$('#story').innerHTML=a+'<span id="blank"></span>'+b;$('#told').innerHTML=a+`<mark>${(P.shown||P.word.toLowerCase())}</mark>`+b;
  $('#more2').textContent=P.more;$('#src').textContent='Source: '+P.source[0];$('#src').href=P.source[1];
  const h=$('#card h2');h.textContent=P.country;h.style.setProperty('--len',P.country.length);
  show('app');ui();go(1);kick();scrollTo(0,0)}
@@ -140,7 +142,7 @@ function pick(i){day.i=i;keep();const q=SET[i],all=found()==SET.length,o=over(i)
   c.classList.toggle('sw',!all&&m.some(w=>!w[1]));c.classList.toggle('sc',!all&&m.some(w=>w[1]));
   c.setAttribute('aria-label',`Row ${q.y+1}, column ${q.x+1}, ${on?q.ch:'empty'}`)}
  if(all){$('#end h2').textContent=head();$('#end p').textContent=total()+' Tap a word to read its story again.';picture();return}
- const [a,b]=q.story.split('{}');$('#tale').innerHTML=a+(r.done[0]?`<mark>${q.word.toLowerCase()}</mark>`:'<u></u>')+b;
+ const [a,b]=q.story.split('{}');$('#tale').innerHTML=a+(r.done[0]?`<mark>${q.shown||q.word.toLowerCase()}</mark>`:'<u></u>')+b;
  const n=q.cells.flat().filter(known).length,t=q.cells.flat().length;
  $('#tip').textContent=o?q.country:found()||n?(n?`${n} of ${t} letters in place`:`${t} letters to find`):'Tap a word to choose a story';
  $('#solve').textContent=o?'Read the story':r.stage||r.misses||r.given||r.lock.some(l=>l.length)?'Keep solving':'Solve this one';thumb(q,r,o)}
@@ -170,7 +172,8 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||document.body.dataset.vi
 {const c=$('#globe'),x=c.getContext('2d'),n=1000;c.width=c.height=n;x.scale(10,10);x.beginPath();x.moveTo(0,0);x.lineTo(56,0);x.lineTo(56,44);x.lineTo(100,44);x.lineTo(100,100);x.lineTo(0,100);x.closePath();x.clip();x.fillStyle='#FE704E';const R=42,cx=44,cy=56,L=[-.42,-.74,.52],ti=.42;
  for(let a=-88;a<=88;a+=4.4){const f=a*Math.PI/180;for(let l=-180;l<180;l+=.5){const g=l*Math.PI/180,X=Math.cos(f)*Math.sin(g),y0=-Math.sin(f),z0=Math.cos(f)*Math.cos(g),Y=y0*Math.cos(ti)+z0*Math.sin(ti),Z=-y0*Math.sin(ti)+z0*Math.cos(ti);if(Z<.02)continue;const d=Math.max(0,X*L[0]+Y*L[1]+Z*L[2]),w=.34+1.05*Math.pow(d,1.25);x.beginPath();x.arc(cx+R*X,cy+R*Y,w*.78*Math.max(.35,Math.sqrt(Z)),0,7);x.fill()}}
  x.strokeStyle='#FE704E';x.lineWidth=.6;x.beginPath();x.arc(cx,cy,R-.3,0,7);x.stroke()}
-$('#today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-{const d=found();$('#play').textContent=d>=SET.length?'See today’s grid':d?`Keep going, ${d} of ${SET.length} done`:'Play today’s grid'}
+{const d=found();$('#play').disabled=false;$('#play').textContent=d>=SET.length?'See today’s grid':d?`Keep going, ${d} of ${SET.length} done`:'Play today’s grid'}
+// a tab left open overnight picks up the new day, unless a puzzle is under way
+document.addEventListener('visibilitychange',()=>{const n=new Date(),t=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`,v=document.body.dataset.view;if(!document.hidden&&t!=iso&&(v=='intro'||found()==SET.length))location.reload()});
 let wide=0;addEventListener('resize',()=>{if(document.body.dataset.view=='grid'&&(innerWidth+'x'+innerHeight)!=wide){wide=innerWidth+'x'+innerHeight;board()}});
 document.fonts.ready.then(()=>{if(S){go(1);kick()}});new ResizeObserver(()=>{if(S&&document.body.dataset.view=='app'){go(1);kick()}}).observe($('#plate'));

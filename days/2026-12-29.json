@@ -1,0 +1,327 @@
+{
+ "date": "2026-12-29",
+ "grid": {
+  "TULIPS": [
+   3,
+   1,
+   1
+  ],
+  "MINERS": [
+   6,
+   0,
+   0
+  ],
+  "THAILAND": [
+   3,
+   1,
+   0
+  ],
+  "SAUCERS": [
+   2,
+   3,
+   1
+  ],
+  "SYRUP": [
+   6,
+   5,
+   1
+  ],
+  "TURKEY": [
+   9,
+   4,
+   0
+  ],
+  "CANADA": [
+   1,
+   7,
+   1
+  ],
+  "CHILE": [
+   0,
+   5,
+   1
+  ],
+  "MONKEYS": [
+   4,
+   9,
+   1
+  ],
+  "FRANCE": [
+   0,
+   1,
+   0
+  ]
+ },
+ "rounds": [
+  {
+   "country": "France",
+   "word": "SAUCERS",
+   "story": "In 1954, the mayor of a wine town here banned flying {} from landing or even passing overhead.",
+   "more": "Any that touched down in Châteauneuf-du-Pape would be held in custody. In 2016, the mayor of the day refused to lift the ban.",
+   "source": [
+    "The Local",
+    "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos"
+   ],
+   "view": [
+    [
+     -2.9,
+     47.55,
+     140,
+     89
+    ],
+    [
+     -3,
+     47.9,
+     440,
+     279
+    ],
+    [
+     2.4,
+     46.2,
+     1099.3,
+     1077.8
+    ],
+    [
+     2.5,
+     47,
+     3000,
+     2100
+    ]
+   ],
+   "labels": [
+    [
+     "Spain",
+     -3.6,
+     40.6
+    ],
+    [
+     "Germany",
+     10.4,
+     51
+    ],
+    [
+     "Britain",
+     -1.6,
+     52.6
+    ],
+    [
+     "Italy",
+     12,
+     43.4
+    ]
+   ]
+  },
+  {
+   "country": "Chile",
+   "word": "MINERS",
+   "story": "In 2010, 33 {} here spent 69 days trapped underground. Every one of them came out alive.",
+   "more": "For 17 days, nobody knew whether they had survived. Then a drill came back up with a note taped to it.",
+   "source": [
+    "History",
+    "https://www.history.com/this-day-in-history/October-13/chilean-miners-are-rescued-after-69-days-underground"
+   ],
+   "view": [
+    [
+     -73.5,
+     -42.4,
+     300,
+     190
+    ],
+    [
+     -73.5,
+     -44,
+     950,
+     600
+    ],
+    [
+     -71.1,
+     -36.7,
+     825,
+     4260.2
+    ],
+    [
+     -66,
+     -33,
+     7600,
+     5600
+    ]
+   ],
+   "labels": [
+    [
+     "Argentina",
+     -65,
+     -35
+    ],
+    [
+     "Brazil",
+     -53,
+     -15
+    ],
+    [
+     "Bolivia",
+     -64.5,
+     -17
+    ]
+   ]
+  },
+  {
+   "country": "Thailand",
+   "word": "MONKEYS",
+   "story": "Each November, a town here sets out a banquet of fruit and vegetables for its {}.",
+   "more": "Thousands of macaques live among the ruins of Lopburi, and they are thought to bring good luck. A local businessman began the feast in 1989 to draw visitors.",
+   "source": [
+    "Atlas Obscura",
+    "https://atlasobscura.com/foods/monkey-buffet-festival"
+   ],
+   "view": [
+    [
+     98.5,
+     8.1,
+     180,
+     114
+    ],
+    [
+     99.4,
+     8.9,
+     620,
+     393
+    ],
+    [
+     101.5,
+     13,
+     893.3,
+     1640.6
+    ],
+    [
+     101,
+     14,
+     3800,
+     2700
+    ]
+   ],
+   "labels": [
+    [
+     "Myanmar",
+     95.8,
+     21.5
+    ],
+    [
+     "Vietnam",
+     107.6,
+     14.5
+    ],
+    [
+     "Malaysia",
+     102.4,
+     4.3
+    ]
+   ]
+  },
+  {
+   "country": "Turkey",
+   "word": "TULIPS",
+   "story": "In the 1720s, tortoises with candles on their backs lit a palace garden here, so guests could admire the {}.",
+   "more": "The sultan, Ahmed III, imported millions of bulbs. Prices climbed so high that the government stepped in to set them.",
+   "source": [
+    "Amsterdam Tulip Museum",
+    "https://amsterdamtulipmuseum.com/pages/the-tulip-in-turkey"
+   ],
+   "view": [
+    [
+     27.8,
+     36.9,
+     180,
+     114
+    ],
+    [
+     27.6,
+     37.7,
+     560,
+     355
+    ],
+    [
+     35.2,
+     39,
+     1652.9,
+     694.9
+    ],
+    [
+     34,
+     39,
+     3400,
+     2400
+    ]
+   ],
+   "labels": [
+    [
+     "Greece",
+     22,
+     39.6
+    ],
+    [
+     "Syria",
+     38.3,
+     35
+    ],
+    [
+     "Ukraine",
+     31.5,
+     48.6
+    ],
+    [
+     "Iraq",
+     43.5,
+     33
+    ]
+   ]
+  },
+  {
+   "country": "Canada",
+   "word": "SYRUP",
+   "story": "In 2011 and 2012, thieves here stole nearly 3,000 tons of {} from a strategic reserve.",
+   "more": "They trucked the barrels away, emptied them and filled some with water. The haul was worth about $18 million.",
+   "source": [
+    "The Canadian Encyclopedia",
+    "https://thecanadianencyclopedia.ca/en/article/great-canadian-maple-syrup-heist"
+   ],
+   "view": [
+    [
+     -64.8,
+     45.4,
+     330,
+     209
+    ],
+    [
+     -62.8,
+     46.2,
+     1100,
+     697
+    ],
+    [
+     -96.8,
+     62.4,
+     4543.5,
+     4599.8
+    ],
+    [
+     -94,
+     56,
+     9500,
+     7000
+    ]
+   ],
+   "labels": [
+    [
+     "United States",
+     -99,
+     40
+    ],
+    [
+     "Greenland",
+     -41,
+     70
+    ]
+   ]
+  }
+ ]
+}

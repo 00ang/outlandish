@@ -1,0 +1,333 @@
+{
+ "date": "2026-12-30",
+ "grid": {
+  "METEORITE": [
+   3,
+   0,
+   0
+  ],
+  "NUTMEG": [
+   0,
+   0,
+   1
+  ],
+  "POLAND": [
+   2,
+   4,
+   1
+  ],
+  "CHICKEN": [
+   1,
+   6,
+   1
+  ],
+  "INDONESIA": [
+   7,
+   2,
+   0
+  ],
+  "JAPAN": [
+   6,
+   10,
+   1
+  ],
+  "SAMOA": [
+   9,
+   6,
+   0
+  ],
+  "BEAR": [
+   2,
+   8,
+   1
+  ],
+  "FRIDAY": [
+   5,
+   2,
+   1
+  ],
+  "EGYPT": [
+   10,
+   0,
+   0
+  ]
+ },
+ "rounds": [
+  {
+   "country": "Samoa",
+   "word": "FRIDAY",
+   "story": "There was no {} here in the last week of 2011. People went to bed on Thursday and woke up on Saturday.",
+   "more": "The country had jumped across the International Date Line. The day it skipped was December 30.",
+   "source": [
+    "EarthSky",
+    "https://earthsky.org/human-world/friday-december-30-2011-struck-from-samoan-calendar/"
+   ],
+   "view": [
+    [
+     -171.75,
+     -13.95,
+     70,
+     44
+    ],
+    [
+     -172.05,
+     -13.8,
+     170,
+     108
+    ],
+    [
+     -172.1,
+     -13.8,
+     143.4,
+     64.4
+    ],
+    [
+     -174,
+     -16,
+     3200,
+     2300
+    ]
+   ],
+   "labels": [
+    [
+     "Fiji",
+     178.3,
+     -19.3
+    ],
+    [
+     "Tonga",
+     -175,
+     -22.2
+    ],
+    [
+     "American Samoa",
+     -168.6,
+     -15.6
+    ]
+   ],
+   "shown": "Friday"
+  },
+  {
+   "country": "Poland",
+   "word": "BEAR",
+   "story": "In World War II, this country’s army enlisted a {}. He held the rank of private and carried ammunition.",
+   "more": "Soldiers had adopted Wojtek as an orphaned cub in Iran. They signed him up in 1943 so that he could travel with them to Italy.",
+   "source": [
+    "BBC Wildlife",
+    "https://www.discoverwildlife.com/mammals/wojtek-bear"
+   ],
+   "view": [
+    [
+     18.7,
+     54.55,
+     120,
+     76
+    ],
+    [
+     17.8,
+     54.4,
+     400,
+     253
+    ],
+    [
+     19.1,
+     51.9,
+     682.4,
+     646
+    ],
+    [
+     19,
+     52,
+     2400,
+     1700
+    ]
+   ],
+   "labels": [
+    [
+     "Germany",
+     10.4,
+     51.2
+    ],
+    [
+     "Ukraine",
+     28.8,
+     49.8
+    ],
+    [
+     "Sweden",
+     15,
+     58
+    ],
+    [
+     "Belarus",
+     28,
+     53.6
+    ]
+   ]
+  },
+  {
+   "country": "Indonesia",
+   "word": "NUTMEG",
+   "story": "In 1667, the Dutch gave up Manhattan and got a tiny island here instead. They wanted its {}.",
+   "more": "The island is called Run. Today it has no cars, no roads and about 20 motorbikes.",
+   "source": [
+    "The New York Times Upfront",
+    "https://upfront.scholastic.com/issues/2024-25/120924/a-tale-of-two-islands.html"
+   ],
+   "view": [
+    [
+     122.4,
+     -4.4,
+     330,
+     209
+    ],
+    [
+     121.4,
+     -2.6,
+     1200,
+     760
+    ],
+    [
+     118.1,
+     -2.5,
+     5075.6,
+     1867
+    ],
+    [
+     118,
+     -3,
+     8000,
+     5600
+    ]
+   ],
+   "labels": [
+    [
+     "Australia",
+     133,
+     -21
+    ],
+    [
+     "Philippines",
+     122.5,
+     12.5
+    ],
+    [
+     "Malaysia",
+     114,
+     3.2
+    ]
+   ]
+  },
+  {
+   "country": "Egypt",
+   "word": "METEORITE",
+   "story": "A young king was buried here with an iron dagger. Scientists say the metal probably came from a {}.",
+   "more": "Tutankhamun lived when iron was prized above gold. Researchers compared his blade with 11 space rocks, and one of them, found in 2000, was a close match.",
+   "source": [
+    "History",
+    "https://www.history.com/articles/researchers-say-king-tuts-dagger-was-made-from-a-meteorite"
+   ],
+   "view": [
+    [
+     31.2,
+     31.35,
+     240,
+     152
+    ],
+    [
+     31.8,
+     30.4,
+     700,
+     443
+    ],
+    [
+     30.8,
+     26.8,
+     1205.6,
+     1072.3
+    ],
+    [
+     31,
+     28,
+     3800,
+     2700
+    ]
+   ],
+   "labels": [
+    [
+     "Libya",
+     17.5,
+     27
+    ],
+    [
+     "Sudan",
+     30,
+     17.5
+    ],
+    [
+     "Saudi Arabia",
+     43.5,
+     24.5
+    ],
+    [
+     "Turkey",
+     33,
+     39
+    ]
+   ]
+  },
+  {
+   "word": "CHICKEN",
+   "country": "Japan",
+   "story": "Every December since 1974, families here have lined up for a Christmas dinner of fried {}.",
+   "more": "It began as an advertising campaign for Kentucky Fried Chicken. The message has never changed: at Christmas, you eat chicken.",
+   "source": [
+    "Smithsonian Magazine",
+    "https://www.smithsonianmag.com/arts-culture/why-japan-is-obsessed-with-kentucky-fried-chicken-on-christmas-1-161666960"
+   ],
+   "view": [
+    [
+     130.72,
+     31.45,
+     170,
+     105
+    ],
+    [
+     132.3,
+     33.1,
+     620,
+     390
+    ],
+    [
+     137.2,
+     38.1,
+     1500,
+     1750
+    ],
+    [
+     134,
+     36,
+     6400,
+     4300
+    ]
+   ],
+   "labels": [
+    [
+     "China",
+     112,
+     33
+    ],
+    [
+     "Korea",
+     127.6,
+     37.4
+    ],
+    [
+     "Russia",
+     133,
+     50
+    ]
+   ]
+  }
+ ]
+}
