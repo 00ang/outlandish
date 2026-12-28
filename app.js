@@ -2,6 +2,9 @@ import {geoMercator,geoPath} from 'd3-geo';
 const pad=n=>String(n).padStart(2,'0'),now=new Date(),iso=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const date=DATES.filter(d=>d<=iso).pop()||DATES[0],$=s=>document.querySelector(s);
 $('#today').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+{const c=$('#globe'),x=c.getContext('2d'),n=1000;c.width=c.height=n;x.scale(10,10);x.beginPath();x.moveTo(0,0);x.lineTo(56,0);x.lineTo(56,44);x.lineTo(100,44);x.lineTo(100,100);x.lineTo(0,100);x.closePath();x.clip();x.fillStyle='#FE704E';const R=42,cx=44,cy=56,L=[-.42,-.74,.52],ti=.42;
+ for(let a=-88;a<=88;a+=4.4){const f=a*Math.PI/180;for(let l=-180;l<180;l+=.5){const g=l*Math.PI/180,X=Math.cos(f)*Math.sin(g),y0=-Math.sin(f),z0=Math.cos(f)*Math.cos(g),Y=y0*Math.cos(ti)+z0*Math.sin(ti),Z=-y0*Math.sin(ti)+z0*Math.cos(ti);if(Z<.02)continue;const d=Math.max(0,X*L[0]+Y*L[1]+Z*L[2]),w=.34+1.05*Math.pow(d,1.25);x.beginPath();x.arc(cx+R*X,cy+R*Y,w*.78*Math.max(.35,Math.sqrt(Z)),0,7);x.fill()}}
+ x.strokeStyle='#FE704E';x.lineWidth=.6;x.beginPath();x.arc(cx,cy,R-.3,0,7);x.stroke()}
 const load=async()=>{for(let n=0;;n++){try{const r=await fetch(`days/${date}.json`);if(r.ok)return await r.json()}catch{}
  if(n)await new Promise(go=>{const b=$('#play');b.disabled=false;b.textContent='No connection. Try again';b.onclick=()=>{b.onclick=null;b.disabled=true;b.textContent='Loading';go()}})}};
 const DAY=await load(),SET=DAY.rounds,DATA=DAY.maps;
@@ -169,9 +172,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id=='again'){day=fresh();keep();board()}
  else if(b.id=='share')share(b)});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||document.body.dataset.view!='app')return;if(e.key=='Backspace')back();else if(/^[a-z]$/i.test(e.key)){const t=S.tiles.find(t=>!t.at&&t.c==e.key.toUpperCase());if(t)place(t.id)}});
-{const c=$('#globe'),x=c.getContext('2d'),n=1000;c.width=c.height=n;x.scale(10,10);x.beginPath();x.moveTo(0,0);x.lineTo(56,0);x.lineTo(56,44);x.lineTo(100,44);x.lineTo(100,100);x.lineTo(0,100);x.closePath();x.clip();x.fillStyle='#FE704E';const R=42,cx=44,cy=56,L=[-.42,-.74,.52],ti=.42;
- for(let a=-88;a<=88;a+=4.4){const f=a*Math.PI/180;for(let l=-180;l<180;l+=.5){const g=l*Math.PI/180,X=Math.cos(f)*Math.sin(g),y0=-Math.sin(f),z0=Math.cos(f)*Math.cos(g),Y=y0*Math.cos(ti)+z0*Math.sin(ti),Z=-y0*Math.sin(ti)+z0*Math.cos(ti);if(Z<.02)continue;const d=Math.max(0,X*L[0]+Y*L[1]+Z*L[2]),w=.34+1.05*Math.pow(d,1.25);x.beginPath();x.arc(cx+R*X,cy+R*Y,w*.78*Math.max(.35,Math.sqrt(Z)),0,7);x.fill()}}
- x.strokeStyle='#FE704E';x.lineWidth=.6;x.beginPath();x.arc(cx,cy,R-.3,0,7);x.stroke()}
 {const d=found();$('#play').disabled=false;$('#play').textContent=d>=SET.length?'See today’s grid':d?`Keep going, ${d} of ${SET.length} done`:'Play today’s grid'}
 // a tab left open overnight picks up the new day, unless a puzzle is under way
 document.addEventListener('visibilitychange',()=>{const n=new Date(),t=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`,v=document.body.dataset.view;if(!document.hidden&&t!=iso&&(v=='intro'||found()==SET.length))location.reload()});
