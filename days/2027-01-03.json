@@ -1,54 +1,54 @@
 {
  "date": "2027-01-03",
  "grid": {
-  "PORTUGAL": [
-   3,
+  "BELGIUM": [
+   7,
+   1,
+   0
+  ],
+  "TANZANIA": [
+   1,
    5,
    1
-  ],
-  "URUGUAY": [
-   9,
-   0,
-   0
-  ],
-  "TUNISIA": [
-   7,
-   4,
-   0
-  ],
-  "CARNATIONS": [
-   1,
-   9,
-   1
-  ],
-  "BELGIUM": [
-   4,
-   0,
-   1
-  ],
-  "ROBOTS": [
-   4,
-   2,
-   0
-  ],
-  "SALARY": [
-   0,
-   2,
-   1
-  ],
-  "QATAR": [
-   2,
-   6,
-   0
   ],
   "PLANET": [
    1,
    0,
    0
   ],
-  "CATS": [
+  "ROBOTS": [
+   5,
    1,
+   1
+  ],
+  "URUGUAY": [
+   5,
+   0,
+   0
+  ],
+  "TUNISIA": [
+   3,
+   3,
+   0
+  ],
+  "QATAR": [
+   2,
+   9,
+   1
+  ],
+  "SALARY": [
+   10,
+   1,
+   0
+  ],
+  "CATS": [
+   0,
    7,
+   1
+  ],
+  "WAR": [
+   0,
+   2,
    1
   ]
  },
@@ -271,55 +271,60 @@
    ]
   },
   {
-   "word": "CARNATIONS",
-   "country": "Portugal",
-   "story": "On April 25, 1974, soldiers here ended more than 40 years of dictatorship and hardly fired a shot. People put {} in their rifles.",
-   "more": "Celeste Caeiro had an armful from the restaurant where she worked. A soldier asked her for a cigarette. She had none, so she gave him a flower.",
+   "country": "Tanzania",
+   "word": "WAR",
+   "story": "On an island here in 1896, a {} began at about nine in the morning. It was over before ten.",
+   "more": "Britain attacked the sultan’s palace in Zanzibar, which is now part of this country. None on record has been shorter.",
    "source": [
-    "The Portugal News",
-    "https://theportugalnews.com/news/2024-04-25/whats-is-so-special-about-25-april-for-portugal/87931"
+    "Guinness World Records",
+    "https://guinnessworldrecords.com/world-records/65353-shortest-war"
    ],
    "view": [
     [
-     -9.1,
-     38.62,
-     105,
-     66
+     39.2,
+     -6.1,
+     170,
+     108
     ],
     [
-     -8.7,
-     39.3,
-     330,
-     210
+     38.8,
+     -6.8,
+     620,
+     390
     ],
     [
-     -8,
-     39.55,
-     360,
-     610
+     34.9,
+     -6.4,
+     1228.9,
+     1191
     ],
     [
-     -3,
-     43.5,
-     3000,
-     2100
+     35,
+     -6.3,
+     3800,
+     2700
     ]
    ],
    "labels": [
     [
-     "Spain",
-     -3.6,
-     40
+     "Kenya",
+     38,
+     0.3
     ],
     [
-     "France",
-     2.4,
-     46.8
+     "Mozambique",
+     38,
+     -14.5
     ],
     [
-     "Morocco",
-     -6,
-     32.6
+     "Zambia",
+     27.5,
+     -14
+    ],
+    [
+     "Congo",
+     24.5,
+     -4
     ]
    ]
   }

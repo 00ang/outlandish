@@ -1,55 +1,55 @@
 {
  "date": "2026-12-31",
  "grid": {
-  "SAUSAGES": [
-   7,
+  "WITCHES": [
+   3,
+   5,
+   1
+  ],
+  "MOROCCO": [
+   6,
    0,
    0
   ],
-  "COLOMBIA": [
-   0,
-   1,
-   1
+  "FINLAND": [
+   4,
+   4,
+   0
   ],
-  "INCOME": [
-   2,
-   6,
+  "ROMANIA": [
+   0,
+   9,
    1
   ],
   "LYRICS": [
+   4,
    2,
-   3,
+   1
+  ],
+  "HIPPOS": [
+   1,
+   5,
+   0
+  ],
+  "COLOMBIA": [
+   2,
+   0,
    1
   ],
   "SPAIN": [
-   7,
-   7,
-   1
-  ],
-  "GOATS": [
    9,
    5,
    0
   ],
-  "MOROCCO": [
-   4,
-   1,
-   0
-  ],
-  "FINLAND": [
-   11,
-   2,
-   0
-  ],
-  "ICELAND": [
-   0,
-   0,
-   0
-  ],
-  "HIPPOS": [
-   4,
-   9,
+  "GOATS": [
+   7,
+   7,
    1
+  ],
+  "INCOME": [
+   8,
+   0,
+   0
   ]
  },
  "rounds": [
@@ -276,55 +276,60 @@
    ]
   },
   {
-   "word": "SAUSAGES",
-   "country": "Iceland",
-   "story": "On October 24, 1975, nine in ten women here refused to work, cook or mind the children. The shops ran out of {}.",
-   "more": "Fathers took their children to the office and cooked the one dinner they could manage. Iceland calls it the Women’s Day Off.",
+   "country": "Romania",
+   "word": "WITCHES",
+   "story": "When this country began taxing {} in 2011, some of them threw a poisonous plant into a river to curse the government.",
+   "more": "The plant was mandrake, and the river was the Danube. Others welcomed the tax, because it made theirs an official job.",
    "source": [
-    "BBC News",
-    "https://bbc.in/38VjfCe"
+    "The Spokesman-Review",
+    "https://spokesman.com/stories/2011/jan/07/romanian-witches-under-taxmans-spell"
    ],
    "view": [
     [
-     -13.95,
-     64.98,
-     95,
-     60
+     28.9,
+     44.6,
+     140,
+     88
     ],
     [
-     -16.2,
-     65.25,
-     330,
-     190
+     27.8,
+     44.9,
+     480,
+     300
     ],
     [
-     -18.75,
-     64.98,
-     560,
-     370
+     25,
+     46,
+     730.7,
+     509.5
     ],
     [
-     -14,
-     63.2,
-     3300,
-     2300
+     25,
+     45.8,
+     2600,
+     1850
     ]
    ],
    "labels": [
     [
-     "Greenland",
-     -42,
-     68
+     "Ukraine",
+     30,
+     49.2
     ],
     [
-     "Norway",
-     9,
-     61.6
+     "Bulgaria",
+     25.3,
+     42.6
     ],
     [
-     "Britain",
-     -2,
-     53.2
+     "Hungary",
+     19.3,
+     47.1
+    ],
+    [
+     "Turkey",
+     31,
+     40
     ]
    ]
   }

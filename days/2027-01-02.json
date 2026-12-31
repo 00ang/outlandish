@@ -2,54 +2,54 @@
  "date": "2027-01-02",
  "grid": {
   "DROPPINGS": [
+   5,
+   0,
+   0
+  ],
+  "PLASTIC": [
+   5,
+   4,
+   1
+  ],
+  "GERMANY": [
+   5,
+   7,
+   1
+  ],
+  "LITHUANIA": [
+   9,
+   2,
+   0
+  ],
+  "CANDY": [
+   2,
+   0,
+   1
+  ],
+  "KENYA": [
+   5,
+   10,
+   1
+  ],
+  "MAYOR": [
+   7,
+   3,
+   0
+  ],
+  "ECUADOR": [
+   0,
+   2,
+   1
+  ],
+  "HATS": [
    2,
    8,
    1
   ],
-  "ECUADOR": [
-   3,
-   2,
-   0
-  ],
-  "AUSTRALIA": [
-   2,
-   4,
-   1
-  ],
-  "KENYA": [
-   7,
-   0,
-   0
-  ],
-  "GERMANY": [
-   2,
-   2,
-   1
-  ],
-  "CANDY": [
-   0,
-   6,
-   1
-  ],
-  "HATS": [
-   10,
-   3,
-   0
-  ],
-  "PLASTIC": [
-   0,
-   0,
-   0
-  ],
-  "EMUS": [
-   7,
-   6,
-   1
-  ],
   "PERU": [
    0,
-   0,
-   1
+   1,
+   0
   ]
  },
  "rounds": [
@@ -281,55 +281,60 @@
    ]
   },
   {
-   "word": "EMUS",
-   "country": "Australia",
-   "story": "In 1932 the government here sent soldiers with machine guns to fight 20,000 {}. The soldiers withdrew.",
-   "more": "Wheat farmers had asked for help. Thousands of rounds brought down only a small share of the birds, and the papers called it the Emu War.",
+   "country": "Lithuania",
+   "word": "MAYOR",
+   "story": "In 2011, a Mercedes sat in a bike lane in the capital here. The {} drove over it in an armored vehicle.",
+   "more": "It was a stunt, and the city had bought the car for it. Arturas Zuokas had put in the bike lanes and wanted them kept clear.",
    "source": [
-    "National Geographic",
-    "https://www.nationalgeographic.com/history/article/australian-emu-war-history"
+    "Yahoo News",
+    "https://news.yahoo.com/blogs/envoy/vilnius-mayor-mounts-tank-crush-car-parked-bike-194309742.html"
    ],
    "view": [
     [
-     113.75,
-     -25.6,
-     330,
-     210
+     21.1,
+     55.55,
+     110,
+     70
     ],
     [
-     118.5,
-     -29,
-     1700,
-     1100
+     22,
+     55.4,
+     300,
+     190
     ],
     [
-     134,
-     -27.2,
-     4500,
-     3900
+     23.8,
+     55.1,
+     373,
+     279.7
     ],
     [
-     138,
-     -20,
-     11500,
-     8200
+     23.9,
+     55.2,
+     1900,
+     1350
     ]
    ],
    "labels": [
     [
-     "Indonesia",
-     113,
-     -1
+     "Latvia",
+     25.2,
+     57.1
     ],
     [
-     "New Zealand",
-     171,
-     -37
+     "Belarus",
+     28,
+     53.4
     ],
     [
-     "Papua New Guinea",
-     146,
-     -4
+     "Poland",
+     19.6,
+     52.4
+    ],
+    [
+     "Sweden",
+     15.2,
+     58
     ]
    ]
   }

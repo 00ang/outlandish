@@ -2,54 +2,54 @@
  "date": "2026-12-30",
  "grid": {
   "METEORITE": [
-   3,
    0,
-   0
-  ],
-  "NUTMEG": [
-   0,
-   0,
-   1
-  ],
-  "POLAND": [
-   2,
-   4,
-   1
-  ],
-  "CHICKEN": [
-   1,
-   6,
-   1
-  ],
-  "INDONESIA": [
-   7,
-   2,
-   0
-  ],
-  "JAPAN": [
-   6,
-   10,
-   1
-  ],
-  "SAMOA": [
-   9,
-   6,
-   0
-  ],
-  "BEAR": [
-   2,
    8,
    1
   ],
-  "FRIDAY": [
+  "NUTMEG": [
+   1,
+   4,
+   0
+  ],
+  "INDONESIA": [
+   6,
+   1,
+   0
+  ],
+  "CIGARS": [
    5,
-   2,
+   1,
    1
   ],
   "EGYPT": [
-   10,
+   6,
+   6,
+   1
+  ],
+  "CUBA": [
+   0,
+   5,
+   1
+  ],
+  "SAMOA": [
+   8,
    0,
    0
+  ],
+  "POLAND": [
+   5,
+   4,
+   1
+  ],
+  "FRIDAY": [
+   3,
+   1,
+   0
+  ],
+  "BEAR": [
+   0,
+   2,
+   1
   ]
  },
  "rounds": [
@@ -277,57 +277,64 @@
    ]
   },
   {
-   "word": "CHICKEN",
-   "country": "Japan",
-   "story": "Every December since 1974, families here have lined up for a Christmas dinner of fried {}.",
-   "more": "It began as an advertising campaign for Kentucky Fried Chicken. The message has never changed: at Christmas, you eat chicken.",
+   "country": "Cuba",
+   "word": "CIGARS",
+   "story": "In the factories here, a reader is hired to read the news and novels aloud while the others roll {}.",
+   "more": "The reader is called a lector, and the custom dates to the 1800s. Back then, the readings helped spread political ideas.",
    "source": [
-    "Smithsonian Magazine",
-    "https://www.smithsonianmag.com/arts-culture/why-japan-is-obsessed-with-kentucky-fried-chicken-on-christmas-1-161666960"
+    "American Museum of Natural History",
+    "https://www.amnh.org/exhibitions/cuba/tobacco-in-cuba"
    ],
    "view": [
     [
-     130.72,
-     31.45,
-     170,
-     105
+     -83,
+     22.95,
+     150,
+     95
     ],
     [
-     132.3,
-     33.1,
-     620,
-     390
+     -82,
+     22.6,
+     520,
+     330
     ],
     [
-     137.2,
-     38.1,
-     1500,
-     1750
+     -79.5,
+     21.5,
+     1110,
+     369.6
     ],
     [
-     134,
-     36,
-     6400,
-     4300
+     -79.5,
+     21.5,
+     3200,
+     2250
     ]
    ],
    "labels": [
     [
-     "China",
-     112,
-     33
+     "Mexico",
+     -89.3,
+     20.2
     ],
     [
-     "Korea",
-     127.6,
-     37.4
+     "Jamaica",
+     -77.3,
+     17.3
     ],
     [
-     "Russia",
-     133,
-     50
+     "Haiti",
+     -72.6,
+     18.3
     ]
    ]
   }
+ ],
+ "was": [
+  "FRIDAY",
+  "BEAR",
+  "NUTMEG",
+  "METEORITE",
+  "CHICKEN"
  ]
 }

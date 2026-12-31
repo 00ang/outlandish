@@ -1,7 +1,10 @@
 import {geoMercator,geoPath} from 'd3-geo';
 const pad=n=>String(n).padStart(2,'0'),now=new Date(),iso=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const date=DATES.filter(d=>d<=iso).pop()||DATES[0],$=s=>document.querySelector(s);
-$('#today').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const TODAY=date==iso,on=TODAY?now:new Date(date+'T12:00');
+$('#today').textContent=on.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+// when the days run out, say so, and never pass an old grid off as today's
+if(!TODAY)$('#intro p').textContent='There’s no new grid today. This is the latest one.';
 {const c=$('#globe'),x=c.getContext('2d'),n=1000;c.width=c.height=n;x.scale(10,10);x.beginPath();x.moveTo(0,0);x.lineTo(56,0);x.lineTo(56,44);x.lineTo(100,44);x.lineTo(100,100);x.lineTo(0,100);x.closePath();x.clip();x.fillStyle='#FE704E';const R=42,cx=44,cy=56,L=[-.42,-.74,.52],ti=.42;
  for(let a=-88;a<=88;a+=4.4){const f=a*Math.PI/180;for(let l=-180;l<180;l+=.5){const g=l*Math.PI/180,X=Math.cos(f)*Math.sin(g),y0=-Math.sin(f),z0=Math.cos(f)*Math.cos(g),Y=y0*Math.cos(ti)+z0*Math.sin(ti),Z=-y0*Math.sin(ti)+z0*Math.cos(ti);if(Z<.02)continue;const d=Math.max(0,X*L[0]+Y*L[1]+Z*L[2]),w=.34+1.05*Math.pow(d,1.25);x.beginPath();x.arc(cx+R*X,cy+R*Y,w*.78*Math.max(.35,Math.sqrt(Z)),0,7);x.fill()}}
  x.strokeStyle='#FE704E';x.lineWidth=.6;x.beginPath();x.arc(cx,cy,R-.3,0,7);x.stroke()}
@@ -17,8 +20,10 @@ SET.forEach((q,i)=>{q.words=[q.word,q.country.toUpperCase()];q.pool??=scramble(q
 // a word is [round, 0 for the missing word or 1 for the country]
 const AT={};let ROWS=0,COLS=0;
 SET.forEach((q,i)=>{q.cells=q.words.map((w,a)=>{const [r,c,d]=DAY.grid[w];return [...w].map((ch,n)=>{const y=r+d*n,x=c+(1-d)*n,k=y+','+x;ROWS=Math.max(ROWS,y+1);COLS=Math.max(COLS,x+1);(AT[k]??={y,x,ch,in:[]}).in.push([i,a,n]);return k})})});
-const fresh=()=>({i:0,r:SET.map(()=>({stage:0,misses:0,given:0,called:null,done:[false,false],lock:[[],[]]}))});
-let day=fresh();try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.r)&&d.r.length==SET.length)day=d}catch{}
+const fresh=()=>({i:0,w:SET.map(q=>q.word),r:SET.map(()=>({stage:0,misses:0,given:0,called:null,done:[false,false],lock:[[],[]]}))});
+let day=fresh();try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.r)&&d.r.length==SET.length){
+ // progress only counts for the story it was made on, so a story swapped in later starts fresh
+ const w=d.w||DAY.was||SET.map(q=>q.word);d.r=d.r.map((r,i)=>w[i]==SET[i].word?r:fresh().r[i]);d.w=SET.map(q=>q.word);day=d}}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(day))}catch{}};
 const over=i=>day.r[i].done[0]&&day.r[i].done[1],found=()=>SET.filter((_,i)=>over(i)).length;
 const known=k=>AT[k].in.some(([i,a])=>day.r[i].done[a]);
@@ -172,7 +177,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id=='again'){day=fresh();keep();board()}
  else if(b.id=='share')share(b)});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||document.body.dataset.view!='app')return;if(e.key=='Backspace')back();else if(/^[a-z]$/i.test(e.key)){const t=S.tiles.find(t=>!t.at&&t.c==e.key.toUpperCase());if(t)place(t.id)}});
-{const d=found();$('#play').disabled=false;$('#play').textContent=d>=SET.length?'See today’s grid':d?`Keep going, ${d} of ${SET.length} done`:'Play today’s grid'}
+{const d=found();$('#play').disabled=false;$('#play').textContent=d>=SET.length?TODAY?'See today’s grid':'See the grid':d?`Keep going, ${d} of ${SET.length} done`:TODAY?'Play today’s grid':'Play this grid'}
 // a tab left open overnight picks up the new day, unless a puzzle is under way
 document.addEventListener('visibilitychange',()=>{const n=new Date(),t=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`,v=document.body.dataset.view;if(!document.hidden&&t!=iso&&(v=='intro'||found()==SET.length))location.reload()});
 let wide=0;addEventListener('resize',()=>{if(document.body.dataset.view=='grid'&&(innerWidth+'x'+innerHeight)!=wide){wide=innerWidth+'x'+innerHeight;board()}});
